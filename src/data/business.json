@@ -1,0 +1,310 @@
+{
+  "name": {
+    "value": "Hair Studio Grša",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY",
+      "https://www.dnb.com/business-directory/rs/severno-backi/personal-care-services/companies"
+    ],
+    "checked": "2026-12-02",
+    "status": "verified",
+    "confidence": "high"
+  },
+  "city": {
+    "value": "Subotica",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY",
+      "https://www.dnb.com/business-directory/rs/severno-backi/personal-care-services/companies"
+    ],
+    "checked": "2026-12-02",
+    "status": "verified",
+    "confidence": "high"
+  },
+  "owner": {
+    "value": "Siniša Gršić",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "directory-confirmed",
+    "confidence": "medium"
+  },
+  "registeredAddress": {
+    "value": "Golubova 26, 24000 Subotica, Serbia",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "registered-address-only",
+    "confidence": "medium"
+  },
+  "phone": {
+    "value": "+381612095002",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "directory-listed",
+    "confidence": "medium"
+  },
+  "email": {
+    "value": "hairstudiogrsa@gmail.com",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "directory-listed",
+    "confidence": "medium"
+  },
+  "registrationDate": {
+    "value": "2026-07-03",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "directory-confirmed",
+    "confidence": "medium"
+  },
+  "pib": {
+    "value": "115801141",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "directory-confirmed",
+    "confidence": "medium"
+  },
+  "mb": {
+    "value": "68645727",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "directory-confirmed",
+    "confidence": "medium"
+  },
+  "activity": {
+    "value": "9602",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "directory-confirmed",
+    "confidence": "medium"
+  },
+  "instagram": {
+    "value": "https://www.instagram.com/hair_studio_grsa/",
+    "source": [
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "user-identified-official-account",
+    "confidence": "user-confirmed"
+  },
+  "google": {
+    "value": "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv"
+    ],
+    "checked": "2026-12-02",
+    "status": "supplied-listing-link",
+    "confidence": "user-supplied"
+  },
+  "timezone": {
+    "value": "Europe/Belgrade",
+    "source": [
+      "https://www.iana.org/time-zones"
+    ],
+    "checked": "2026-12-02",
+    "status": "operational-setting",
+    "confidence": "high"
+  },
+  "currency": {
+    "value": "RSD",
+    "source": [
+      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+    ],
+    "checked": "2026-12-02",
+    "status": "operational-setting",
+    "confidence": "high"
+  },
+  "visitorAddress": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "coordinates": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "weeklyHours": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "holidayHours": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "services": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "prices": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "durations": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "barbers": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "existingBookingPlatform": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "rating": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "reviews": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "logo": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "portfolio": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "interior": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "entrance": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "staffPortraits": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "brandColors": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  },
+  "existingSlogan": {
+    "value": null,
+    "source": [
+      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
+      "https://www.instagram.com/hair_studio_grsa/"
+    ],
+    "checked": "2026-12-02",
+    "status": "owner-confirmation-required",
+    "confidence": "unknown"
+  }
+}
