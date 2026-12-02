@@ -112,7 +112,7 @@
   "timezone": {
     "value": "Europe/Belgrade",
     "source": [
-      "https://www.iana.org/time-zones"
+      "https://www.geonames.org/3189595/subotica.html"
     ],
     "checked": "2026-12-02",
     "status": "operational-setting",
@@ -306,5 +306,17 @@
     "checked": "2026-12-02",
     "status": "owner-confirmation-required",
     "confidence": "unknown"
+  },
+  "cityMapCenter": {
+    "value": {
+      "latitude": 46.1,
+      "longitude": 19.66667
+    },
+    "source": [
+      "https://www.geonames.org/3189595/subotica.html"
+    ],
+    "checked": "2026-12-02",
+    "status": "city-centre-only",
+    "confidence": "high"
   }
 }

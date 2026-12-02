@@ -1,0 +1,15 @@
+# Asset permissions and provenance
+
+Checked 2 December 2026.
+
+| Asset | Origin and use | Permission and processing |
+| --- | --- | --- |
+| public/images/details/tool-study.jpg | An original generated editorial still life of scissors and a comb, commissioned for this implementation. It depicts generic tools. | Used as a labeled tool study. Local JPEG master, responsive Next image variants in AVIF/WebP where supported. Never listed among the studio's portfolio images. |
+| Brand name | Public business name in the [company listing](https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY). | Set as live text pending the original graphic. No alternate brand mark was generated. |
+| Official logo, staff, haircut and venue photography | [Requester-supplied Instagram](https://www.instagram.com/hair_studio_grsa/) and the [supplied Google listing](https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv). | No reusable original or rightsholder permission was obtained. Link to the profile. Owner uploads record source, permission and three-language descriptions. Light and dark logos have independent upload slots. |
+| Scissors, clipper, comb, strand, interface icons and map marker | Original geometric paths in Art.tsx and public/animations/map-shears.svg. | Created for this project. The illustrations carry no claim about the business's equipment. |
+| Barlow Condensed and DM Sans | Locally served Fontsource packages, Latin and Latin Extended subsets. | SIL Open Font License. License files ship with each installed package. [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) · [DM Sans](https://fonts.google.com/specimen/DM+Sans). |
+| Interactive map | OpenFreeMap tiles, OpenMapTiles and OpenStreetMap contributors. | MapLibre reads style attribution. Optional loads require consent. Authorized custom providers must include their attribution and allow the intended use. [Provider](https://openfreemap.org/) · [OSM copyright](https://www.openstreetmap.org/copyright). |
+| Before/after pairs | Reserved for genuinely paired owner-authorized images. | No pairs supplied. The range control appears only when both roles share a pair ID. |
+
+A separate public/brand, public/images/salon, public/images/haircuts, public/images/team, public/images/details, public/videos and public/animations path is reserved for curated local assets. Database-managed uploads use the protected admin upload path and a published-only /media endpoint. Use the actual approved logo for app icons when it becomes available.

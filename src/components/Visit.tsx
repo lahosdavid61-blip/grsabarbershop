@@ -6,7 +6,7 @@ import {words} from '@/lib/copy';
 import {google} from '@/lib/base';
 import {localDay,locale,zone,type Lang,type Settings,type Studio} from '@/lib/types';
 import {Icon} from './Art';
-const city:[number,number]=[19.667,46.1];
+const city:[number,number]=[19.66667,46.1];
 function weekDay(date:string){return new Date(date+'T12:00:00Z').getUTCDay()||7;}
 function intervals(studio:Studio,date:string){
   const special=studio.holidays.find(h=>h.day===date);if(special)return special.opens&&special.closes?[[special.opens.slice(0,5),special.closes.slice(0,5)]]:[];
@@ -33,6 +33,16 @@ export function MapPanel({s,lang,consent,ask,dark}:{s:Settings;lang:Lang;consent
       const m=instance;map.current=m;m.scrollZoom.disable();m.dragPan.disable();m.touchZoomRotate.disable();m.doubleClickZoom.disable();m.keyboard.disable();m.boxZoom.disable();m.dragRotate.disable();m.getCanvas().tabIndex=-1;
       m.on('error',()=>{if(!dead&&!m.isStyleLoaded())setFail(true);});
       m.on('load',()=>{if(dead)return;setFail(false);
+        if(!(dark?process.env.NEXT_PUBLIC_MAP_STYLE_DARK:process.env.NEXT_PUBLIC_MAP_STYLE)){
+          for(const layer of m.getStyle().layers??[]){
+            if(layer.type==='background')m.setPaintProperty(layer.id,'background-color',dark?'#292c28':'#edeadf');
+            if(layer.type==='fill'){const group='source-layer' in layer?layer['source-layer']:'';
+              const fill=group==='water'?(dark?'#344348':'#c5d0ca'):group==='building'?(dark?'#4c4e47':'#d3cec0'):(dark?'#30362e':'#e3e0d4');
+              m.setPaintProperty(layer.id,'fill-color',fill);}
+            if(layer.type==='line'&&'source-layer' in layer&&layer['source-layer']==='transportation')m.setPaintProperty(layer.id,'line-color',dark?'#818176':'#88887c');
+            if(layer.type==='symbol'&&layer.layout?.['text-field']){m.setPaintProperty(layer.id,'text-color',dark?'#e4e2d6':'#343a33');m.setPaintProperty(layer.id,'text-halo-color',dark?'#30362d':'#eeeade');}
+          }
+        }
         if(verified){
           const node=document.createElement('div');node.className='map-marker';node.style.backgroundImage='url(/animations/map-shears.svg)';node.setAttribute('aria-label','Hair Studio Grša');
           new gl.Marker({element:node}).setLngLat([s.longitude!,s.latitude!]).addTo(m);

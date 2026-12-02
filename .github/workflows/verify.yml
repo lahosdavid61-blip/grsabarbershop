@@ -16,7 +16,7 @@ jobs:
           POSTGRES_PASSWORD: studio_ci
           POSTGRES_DB: studio_test
         ports: ['5432:5432']
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+        options: --health-cmd 'pg_isready -U postgres' --health-interval 5s --health-timeout 5s --health-retries 12
     env:
       DATABASE_URL: postgres://postgres:studio_ci@127.0.0.1:5432/studio_test
       STUDIO_SECRET: ci-only-secret-for-disposable-tests-change-before-deploy
