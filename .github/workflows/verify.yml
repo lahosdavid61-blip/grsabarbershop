@@ -42,8 +42,6 @@ jobs:
       - name: Assemble visual review
         if: "!cancelled() && hashFiles('artifacts/screens/1920-en-dark.png') != ''"
         run: node scripts/visual-review.mjs
-        env:
-          STUDIO_REVIEW_EXPORT: '1'
       - name: Measure the mobile home page
         run: |
           npm run start -- --hostname 127.0.0.1 > /tmp/grsa-perf-server.log 2>&1 &
@@ -66,5 +64,4 @@ jobs:
           path: |
             artifacts/
             test-results/
-            package-lock.json
           retention-days: 7

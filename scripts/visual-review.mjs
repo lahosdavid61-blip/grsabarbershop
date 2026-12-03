@@ -1,4 +1,3 @@
-import fs from 'node:fs/promises'
 import sharp from 'sharp'
 const path = 'artifacts/screens/'
 const widths = [320, 390, 768, 1024, 1440, 1920],
@@ -31,13 +30,4 @@ for (const [name, width, height] of [
     .resize({ width: name === 'desktop' ? 1152 : 390 })
     .jpeg({ quality: 83 })
     .toFile('artifacts/' + name + '.jpg')
-}
-if (process.env.STUDIO_REVIEW_EXPORT === '1') {
-  for (const file of ['responsive-matrix', 'desktop', 'mobile'])
-    console.log(
-      'STUDIO_VISUAL_' +
-        file +
-        ' ' +
-        (await fs.readFile('artifacts/' + file + '.jpg')).toString('base64'),
-    )
 }

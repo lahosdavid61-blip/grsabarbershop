@@ -16,7 +16,7 @@ The checks run a production Next build and Chromium against a fresh PostgreSQL 1
 
 ## Measured results
 
-[Reference run](https://github.com/lahosdavid61-blip/grsabarbershop/actions/runs/47074507723) completed the build, type check, lint, seven PostgreSQL test counts including the parent suite and four Playwright scenarios. The run produced 36 full-page images. A simulated mobile Lighthouse run on its local production server measured performance 97, accessibility 100, LCP 2.485 seconds and CLS 0.0016. The complete Lighthouse JSON is included in each successful run's studio-qa artifact. Production network latency and field INP require an actual deployment.
+[Reference run](https://github.com/lahosdavid61-blip/grsabarbershop/actions/runs/47076580246) completed the build, type check, lint, seven PostgreSQL test counts including the parent suite and four Playwright scenarios. The run produced 36 full-page images. A simulated mobile Lighthouse run on its local production server measured performance 97, accessibility 100, LCP 2.468 seconds and CLS 0.0012. The complete Lighthouse JSON is included in each successful run's studio-qa artifact. Production network latency and field INP require an actual deployment.
 
 [Desktop](previews/desktop.jpg) · [Mobile](previews/mobile.jpg) · [All 36 first viewports](previews/responsive-matrix.jpg). In the matrix, rows increase from 320 to 1920 pixels. Column pairs are Serbian, Hungarian and English, each in light and dark mode.
 

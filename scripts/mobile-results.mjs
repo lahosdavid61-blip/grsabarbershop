@@ -12,3 +12,13 @@ const report = {
   findings: Object.values(audits).filter(a => a.score !== null && a.score < 0.9).map(a => a.id),
 }
 console.log('STUDIO_MOBILE_RESULTS ' + JSON.stringify(report))
+
+if (process.env.GITHUB_STEP_SUMMARY) {
+  await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, [
+    '## Mobile home page', '',
+    '| Performance | Accessibility | LCP | CLS |',
+    '| --- | --- | --- | --- |',
+    '| ' + report.performance + ' | ' + report.accessibility + ' | ' + (report.lcpMs / 1000).toFixed(2) + ' s | ' + report.cls.toFixed(4) + ' |',
+    '', 'The studio-qa artifact contains the mobile report and 36 responsive captures.', '',
+  ].join('\n'))
+}

@@ -2,6 +2,10 @@
 
 A three-language booking and portfolio site for Hair Studio Grša in Subotica. Serbian Latin opens by default. Hungarian and English have shareable routes. The unconfigured site opens with contact booking, the supplied Instagram profile and an editorial still life of scissors and a comb.
 
+![Hair Studio Grša desktop homepage](research/previews/desktop.jpg)
+
+[Mobile preview](research/previews/mobile.jpg) · [Responsive and language previews](research/previews/responsive-matrix.jpg) · [Verification results](research/testing.md)
+
 ## Run locally
 
 Use Node.js 22.12 or newer, preferably Node 24. PostgreSQL 16 or a Supabase project is needed for editable records and appointments. The public contact site also runs without credentials.
