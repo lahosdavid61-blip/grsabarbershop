@@ -1606,3 +1606,6 @@ html[data-studio-loading] .opening {
   .plate-image { animation: none; }
   .plate-image .corner { animation: line-in .45s ease-out both; }
 }
+
+.trial-notice { display: flex; align-items: center; gap: .65rem; padding-block: .75rem; color: var(--muted); font-size: .85rem; border-bottom: 1px solid var(--line); }
+.viewer figcaption a { display: inline-block; margin-inline-start: .75rem; }

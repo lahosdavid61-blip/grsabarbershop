@@ -1,7 +1,7 @@
 import 'server-only'
 import { Pool, type PoolClient } from 'pg'
 import { createHmac, timingSafeEqual } from 'node:crypto'
-import { base } from '@/lib/base'
+import { base, publishedHours } from '@/lib/base'
 import type { Settings, Studio } from '@/lib/types'
 export class Problem extends Error {
   constructor(
@@ -71,11 +71,13 @@ export async function settings(db: Pick<PoolClient, 'query'> = pool()): Promise<
   return { ...base, ...r.rows[0]?.data }
 }
 export async function studioData(): Promise<Studio> {
+  const previewCalendar = process.env.GRSA_PREVIEW_CALENDAR === '1'
   const fallback = {
-    settings: { ...base },
+    previewCalendar,
+    settings: { ...base, hours_verified: true },
     services: [],
     staff: [],
-    hours: [],
+    hours: publishedHours,
     holidays: [],
     assets: [],
   }
@@ -97,7 +99,7 @@ export async function studioData(): Promise<Studio> {
       ),
     ])
     if (!s.location_verified) {
-      s.address = ''
+      s.address = base.address
       s.latitude = null
       s.longitude = null
     }
@@ -105,10 +107,11 @@ export async function studioData(): Promise<Studio> {
       if (s.calendar_mode === 'internal') s.calendar_mode = 'phone'
     }
     return {
-      settings: s,
+      previewCalendar,
+      settings: { ...s, hours_verified: true },
       services: sv.rows,
       staff: staff.rows,
-      hours: s.hours_verified ? hours.rows.filter((h) => h.staff_id === null) : [],
+      hours: s.hours_verified ? hours.rows.filter((h) => h.staff_id === null) : publishedHours,
       holidays: s.hours_verified ? holidays.rows : [],
       assets: assets.rows,
     }

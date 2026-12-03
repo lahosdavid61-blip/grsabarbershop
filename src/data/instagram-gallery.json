@@ -1,0 +1,34 @@
+[
+  {
+    "id": "Dd8944ljQCP",
+    "caption": {
+      "sr": "Kratka kosa sa postepenim prelazom",
+      "hu": "Rövid haj finom átmenettel",
+      "en": "Close crop with a soft fade"
+    }
+  },
+  {
+    "id": "DbvWU5LjU8L",
+    "caption": {
+      "sr": "Duža kosa u slojevima",
+      "hu": "Hosszabb, réteges frizura",
+      "en": "Longer layered cut"
+    }
+  },
+  {
+    "id": "DbYK_GRjWtg",
+    "caption": {
+      "sr": "Kratak prelaz uz bradu",
+      "hu": "Rövid átmenet szakállal",
+      "en": "Close fade with a beard"
+    }
+  },
+  {
+    "id": "Dbsb4NhDb39",
+    "caption": {
+      "sr": "Teksturiran vrh i kratke strane",
+      "hu": "Texturált felsőrész rövid oldalakkal",
+      "en": "Textured top with cropped sides"
+    }
+  }
+]

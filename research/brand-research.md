@@ -1,6 +1,8 @@
 # Hair Studio Grša research
 
-Research date: 2 December 2026. The machine-readable claim register records sources, verification status and confidence for individual fields in [business.json](../src/data/business.json).
+Update, 3 December 2026. The [studio's official profile](https://www.instagram.com/hair_studio_grsa/) lists Golubova 26, booking telephone 060-51-77-798, weekday hours 09:00–17:00 and Saturday hours 09:00–15:00. These supersede the older directory information below. Sunday and holiday hours, exact entrance coordinates and existing bookings were not listed. Opening hours alone do not establish a free appointment.
+
+Initial research, 2 December 2026. The machine-readable claim register records sources, verification status and confidence for individual fields in [business.json](../src/data/business.json).
 
 | Item | Finding | Evidence and confidence |
 | --- | --- | --- |

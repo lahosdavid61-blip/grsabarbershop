@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { google, instagram } from '@/lib/base'
+import { phoneText, google, instagram } from '@/lib/base'
 import { storage } from '@/lib/client'
 import { words } from '@/lib/copy'
 import { languages, price, url, type Lang, type Page, type Studio } from '@/lib/types'
@@ -342,6 +342,9 @@ export function StudioSite({
         </Dialog>
       )}
       <main id="main" tabIndex={-1}>
+        {studio.previewCalendar && ['book', 'manage', 'services', 'home'].includes(page) && (
+          <p className="trial-notice wrap"><Icon name="calendar" size={16} />{t.trialBooking}</p>
+        )}
         {home ? (
           <>
             <section className="hero wrap">
@@ -421,7 +424,7 @@ export function StudioSite({
                 </a>
                 <a href={'tel:' + s.phone}>
                   <Icon name="phone" />
-                  {s.phone.replace('+381612095002', '+381 61 209 5002')}
+                  {phoneText(s.phone)}
                 </a>
                 <a href={instagram} target="_blank" rel="noreferrer">
                   <Icon name="instagram" />
@@ -438,7 +441,7 @@ export function StudioSite({
               <div className="wrap">
                 {blockTitle(
                   t.galleryTitle,
-                  studio.assets.some((a) => a.kind === 'gallery') ? 'gallery' : undefined,
+                  'gallery',
                 )}
                 <Gallery assets={studio.assets} lang={lang} preview />
               </div>

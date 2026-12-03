@@ -66,6 +66,16 @@ export async function GET(req: NextRequest) {
         throw new Problem('unauthorized', 401)
       return json(await processNotices())
     }
+    if (path === 'slots/next') {
+      await limit(req, 'slots-next', 120)
+      const result = await pool().query(`
+        select next.starts from studio.settings cfg
+        cross join generate_series(0, least(365, coalesce((cfg.data->>'horizon_days')::int,45))) n
+        cross join lateral (select starts from studio.slots($1,$2,
+          (now() at time zone 'Europe/Belgrade')::date+n) order by starts limit 1) next
+        order by n limit 1`, [uuid.parse(p.get('service')), uuid.parse(p.get('staff'))])
+      return json(result.rows[0]?.starts ?? null)
+    }
     if (path === 'slots') {
       await limit(req, 'slots', 600)
       return json(

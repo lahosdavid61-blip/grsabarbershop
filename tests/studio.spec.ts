@@ -35,11 +35,18 @@ test('public pages, 36 responsive views, themes, languages and fallbacks', async
       }
   }
   await page.goto('/en/book')
-  await expect(page.getByRole('link', { name: '+381 61 209 5002', exact: true })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: '+381 60 517 7798', exact: true })).toHaveAttribute(
     'href',
-    'tel:+381612095002',
+    'tel:+381605177798',
   )
   await page.goto('/hu/gallery')
+  const thumbnails = page.locator('.photo img')
+  await expect(thumbnails).toHaveCount(4)
+  await thumbnails.first().scrollIntoViewIfNeeded()
+  await expect.poll(() => thumbnails.first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(640)
+  await page.locator('.photo').first().click()
+  await expect(page.getByRole('dialog').getByRole('link')).toHaveAttribute('href', /instagram.com.*Dd8944ljQCP/)
+  await page.keyboard.press('Escape')
   await expect(page.getByRole('link', { name: '@hair_studio_grsa' }).first()).toHaveAttribute(
     'href',
     'https://www.instagram.com/hair_studio_grsa/',
@@ -101,6 +108,8 @@ test('authenticated administration, guest booking, persistence, policy and overl
     ).rows[0].day
     await page.goto('/en/book')
     await page.getByLabel(copy.en.selection, { exact: true }).selectOption(ids.service)
+    await page.getByRole('button', { name: copy.en.nextAvailable }).click()
+    await expect(page.locator('.time-list button[aria-pressed="true"]')).toHaveCount(1)
     await page.getByLabel(copy.en.date, { exact: true }).fill(day)
     await page.locator('.time-list button').first().click()
     await page.getByRole('button', { name: copy.en.next, exact: true }).click()
@@ -201,7 +210,18 @@ test('approved map, route consent, provider failure and revocation', async ({ pa
     await page.getByRole('button', { name: copy.en.allow, exact: true }).click()
     await expect(page.locator('.map-marker')).toBeVisible()
     expect(tileRequests).toBe(1)
-    await page.getByRole('button', { name: copy.en.mapOn }).click()
+    const marker = page.locator('.map-marker')
+    await page.waitForTimeout(1000) // let the initial camera settle before measuring a user drag
+    const initial = await marker.boundingBox()
+    const canvas = page.locator('.gl-map canvas')
+    await canvas.scrollIntoViewIfNeeded()
+    const bounds = (await canvas.boundingBox())!
+    const x = bounds.x + bounds.width * .35, y = bounds.y + bounds.height * .4
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + 70, y + 30, { steps: 10 })
+    await page.mouse.up()
+    await expect.poll(async () => Math.abs((await marker.boundingBox())!.x - initial!.x)).toBeGreaterThan(30)
     await expect(page.getByRole('button', { name: copy.en.mapOff })).toBeVisible()
     await page.getByRole('button', { name: copy.en.zoomIn }).click()
     await page.getByRole('button', { name: copy.en.mapOff }).click()

@@ -4,6 +4,13 @@ cd "$(dirname "$0")/.."
 if curl -fsS --max-time 3 http://127.0.0.1:3000/sr >/dev/null 2>&1; then
   exit 0
 fi
+if [[ "${GRSA_PREVIEW_CALENDAR:-}" == 1 ]]; then
+  node .devcontainer/prepare-calendar.mjs
+  export STUDIO_SECRET="$(cat .grsa-preview-key)"
+  if [[ -n "${CODESPACE_NAME:-}" && -n "${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-}" ]]; then
+    export SITE_ORIGIN="https://${CODESPACE_NAME}-3000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
+  fi
+fi
 log=/tmp/grsa-preview.log
 nohup npm run start -- --hostname 127.0.0.1 --port 3000 >"$log" 2>&1 </dev/null &
 server=$!

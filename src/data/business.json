@@ -38,13 +38,13 @@
     "confidence": "medium"
   },
   "phone": {
-    "value": "+381612095002",
+    "value": "+381605177798",
     "source": [
-      "https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY"
+      "https://www.instagram.com/hair_studio_grsa/"
     ],
-    "checked": "2026-12-02",
-    "status": "directory-listed",
-    "confidence": "medium"
+    "checked": "2026-12-03",
+    "status": "studio-profile",
+    "confidence": "high"
   },
   "email": {
     "value": "hairstudiogrsa@gmail.com",
@@ -128,14 +128,13 @@
     "confidence": "high"
   },
   "visitorAddress": {
-    "value": null,
+    "value": "Golubova 26, Subotica",
     "source": [
-      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
       "https://www.instagram.com/hair_studio_grsa/"
     ],
-    "checked": "2026-12-02",
-    "status": "owner-confirmation-required",
-    "confidence": "unknown"
+    "checked": "2026-12-03",
+    "status": "studio-profile",
+    "confidence": "high"
   },
   "coordinates": {
     "value": null,
@@ -148,14 +147,22 @@
     "confidence": "unknown"
   },
   "weeklyHours": {
-    "value": null,
+    "value": {
+      "weekdays": [
+        "09:00",
+        "17:00"
+      ],
+      "saturday": [
+        "09:00",
+        "15:00"
+      ]
+    },
     "source": [
-      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
       "https://www.instagram.com/hair_studio_grsa/"
     ],
-    "checked": "2026-12-02",
-    "status": "owner-confirmation-required",
-    "confidence": "unknown"
+    "checked": "2026-12-03",
+    "status": "studio-profile",
+    "confidence": "high"
   },
   "holidayHours": {
     "value": null,
@@ -247,14 +254,18 @@
     "confidence": "high"
   },
   "portfolio": {
-    "value": null,
+    "value": [
+      "https://www.instagram.com/hair_studio_grsa/p/Dd8944ljQCP/",
+      "https://www.instagram.com/hair_studio_grsa/p/DbvWU5LjU8L/",
+      "https://www.instagram.com/hair_studio_grsa/p/DbYK_GRjWtg/",
+      "https://www.instagram.com/hair_studio_grsa/p/Dbsb4NhDb39/"
+    ],
     "source": [
-      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
       "https://www.instagram.com/hair_studio_grsa/"
     ],
-    "checked": "2026-12-02",
-    "status": "owner-confirmation-required",
-    "confidence": "unknown"
+    "checked": "2026-12-03",
+    "status": "studio-profile",
+    "confidence": "high"
   },
   "interior": {
     "value": null,

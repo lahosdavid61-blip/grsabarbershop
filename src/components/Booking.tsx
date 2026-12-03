@@ -1,5 +1,6 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import { phoneText } from '@/lib/base'
 import { api, download, problem } from '@/lib/client'
 import { words, message } from '@/lib/copy'
 import {
@@ -41,6 +42,9 @@ export function Times({
   const t = words(lang),
     [result, set] = useState<{ key: string; slots: string[]; error: string } | null>(null)
   const key = [date, service, staff, token, ignore, refresh].join('/')
+  const checkSelection = useEffectEvent((slots: string[]) => {
+    if (selected && !slots.includes(selected)) select('')
+  })
   useEffect(() => {
     if (!date || !staff || !service) return
     let active = true
@@ -48,15 +52,34 @@ export function Times({
       (admin ? 'admin/' : '') +
       'slots?' +
       new URLSearchParams({ service, staff, day: date, ...(ignore ? { ignore } : {}) })
-    ;(token ? api<string[]>('manage/slots', { token, day: date }) : api<string[]>(path))
-      .then((slots) => {
-        if (active) set({ key, slots, error: '' })
-      })
-      .catch((e) => {
-        if (active) set({ key, slots: [], error: problem(e) })
-      })
+    let pending = false
+    async function reload() {
+      if (pending || document.hidden) return
+      pending = true
+      try {
+        const slots = await (token ? api<string[]>('manage/slots', { token, day: date }) : api<string[]>(path))
+        if (active) {
+          set({ key, slots, error: '' })
+          checkSelection(slots)
+        }
+      } catch (error) {
+        if (active) {
+          set({ key, slots: [], error: problem(error) })
+          checkSelection([])
+        }
+      } finally {
+        pending = false
+      }
+    }
+    void reload()
+    const timer = window.setInterval(reload, 30000)
+    window.addEventListener('focus', reload)
+    document.addEventListener('visibilitychange', reload)
     return () => {
       active = false
+      clearInterval(timer)
+      window.removeEventListener('focus', reload)
+      document.removeEventListener('visibilitychange', reload)
     }
   }, [key, date, service, staff, token, admin, ignore])
   if (!date || !service || !staff) return null
@@ -170,9 +193,9 @@ export function Booking({
     s = studio.settings
   const bookable = studio.services.filter((item) => studio.staff.some((person) => person.services.includes(item.id)))
   const [step, setStep] = useState(1),
-    [service, setService] = useState(initialService),
+    [service, setService] = useState(initialService || (bookable.length === 1 ? bookable[0].id : '')),
     [staff, setStaff] = useState(''),
-    [date, setDate] = useState(''),
+    [date, setDate] = useState(() => localDay()),
     [slot, setSlot] = useState(''),
     [name, setName] = useState(''),
     [phone, setPhone] = useState(''),
@@ -194,6 +217,36 @@ export function Booking({
   const chosen = studio.services.find((v) => v.id === service),
     people = studio.staff.filter((x) => x.services.includes(service)),
     person = people.length === 1 ? people[0] : people.find((x) => x.id === staff)
+  const lookup = useRef(0)
+  const [searching, setSearching] = useState(false)
+  function resetLookup() {
+    lookup.current++
+    setSearching(false)
+    setErr('')
+  }
+  async function nextAvailable() {
+    if (!person) return
+    const revision = ++lookup.current
+    setSearching(true)
+    setErr('')
+    try {
+      const start = await api<string | null>('slots/next?' + new URLSearchParams({ service, staff: person.id }))
+      if (revision !== lookup.current) return
+      if (start) {
+        setDate(localDay(start))
+        setSlot(start)
+        setRefresh(v => v + 1)
+        newKey()
+      } else {
+        setSlot('')
+        setErr('noAvailability')
+      }
+    } catch (e) {
+      if (revision === lookup.current) setErr(problem(e))
+    } finally {
+      if (revision === lookup.current) setSearching(false)
+    }
+  }
   const newKey = () => setKey(crypto.randomUUID())
   async function submit() {
     if (busy || !person) return
@@ -251,7 +304,7 @@ export function Booking({
         </div>
         <a className="button" href={'tel:' + s.phone}>
           <Icon name="phone" />
-          {s.phone.replace('+381612095002', '+381 61 209 5002')}
+          {phoneText(s.phone)}
         </a>
       </div>
     )
@@ -282,6 +335,7 @@ export function Booking({
               aria-label={t.selection}
               value={service}
               onChange={(e) => {
+                resetLookup()
                 setService(e.target.value)
                 setStaff('')
                 setSlot('')
@@ -304,6 +358,7 @@ export function Booking({
                 aria-label={t.barber}
                 value={staff}
                 onChange={(e) => {
+                  resetLookup()
                   setStaff(e.target.value)
                   setSlot('')
                   newKey()
@@ -332,12 +387,16 @@ export function Booking({
                   max={calendarDayAfter(s.horizon_days)}
                   value={date}
                   onChange={(e) => {
+                    resetLookup()
                     setDate(e.target.value)
                     setSlot('')
                     newKey()
                   }}
                 />
               </label>
+              <button type="button" className="textlink" disabled={searching} onClick={nextAvailable}>
+                {searching ? t.loading : t.nextAvailable}<Icon name="arrow" size={16} />
+              </button>
               <Times
                 lang={lang}
                 date={date}
@@ -345,6 +404,7 @@ export function Booking({
                 staff={person.id}
                 selected={slot}
                 select={(v) => {
+                  resetLookup()
                   setSlot(v)
                   newKey()
                 }}

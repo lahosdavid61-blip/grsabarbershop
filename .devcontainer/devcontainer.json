@@ -1,6 +1,5 @@
 {
   "name": "Grša · Private preview",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-24-bookworm",
   "postCreateCommand": "npm ci && npm run build",
   "postStartCommand": "bash .devcontainer/start-preview.sh",
   "waitFor": "postStartCommand",
@@ -16,8 +15,8 @@
   "otherPortsAttributes": {
     "onAutoForward": "ignore"
   },
-  "containerEnv": {
-    "NEXT_TELEMETRY_DISABLED": "1",
-    "ALLOW_INDEXING": "false"
-  }
+  "dockerComposeFile": "compose.yaml",
+  "service": "web",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "node"
 }

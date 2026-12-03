@@ -13,3 +13,7 @@ Updated 3 December 2026.
 | Before/after pairs | Reserved for genuinely paired owner-authorized images. | No pairs supplied. The range control appears only when both roles share a pair ID. |
 
 A separate public/brand, public/images/salon, public/images/haircuts, public/images/team, public/images/details, public/videos and public/animations path is reserved for curated local assets. Database-managed uploads use the protected admin upload path and a published-only /media endpoint. An approved logo automatically supplies the favicon, Apple touch icon and 192/512 px PWA icons. The optional dark logo supplies the dark-mode favicon.
+
+### Studio Instagram gallery, 3 December 2026
+
+The four 640 × 640 photographs in `public/images/haircuts` are studio post covers selected from the official profile at the requester's direction for the private preview. They are served locally as WebP with localized descriptions. The gallery viewer links each image to its original post. The [gallery data](../src/data/instagram-gallery.json) uses each post's shortcode as the filename. Confirm commercial reuse with the studio before public deployment. Approved owner uploads take precedence.

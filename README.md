@@ -8,6 +8,8 @@ A three-language booking and portfolio site for Hair Studio Grša in Subotica. S
 
 Jelentkezz be a GitHubra, majd válaszd a **Create codespace** vagy **Resume codespace** gombot. Az első indítás telepíti és felépíti az alkalmazást. A **Ports** fülön a **3000** melletti földgömb nyitja meg az oldalt. A port alapértelmezett láthatósága **Private**. A személyes előnézet addig érhető el, amíg a Codespace fut.
 
+A **Foglalás** oldalon válassz dátumot és szabad kezdési időt, vagy használd a **Következő szabad időpont** gombot. A privát próbanaptár PostgreSQL-adatbázisa megőrzi a tesztfoglalásokat újraindításkor. A 30 perces próbaszolgáltatás a szalon közzétett nyitvatartásán belül foglalható. A szalon külső naptárával nincs szinkronizálva. Már meglévő Codespace-ben frissítsd a főágat, majd futtasd a **Codespaces: Rebuild Container** parancsot az új adatbázis elindításához.
+
 ## Run locally
 
 Use Node.js 22.12 or newer, preferably Node 24. PostgreSQL 16 or a Supabase project is needed for editable records and appointments. The public contact site also runs without credentials.

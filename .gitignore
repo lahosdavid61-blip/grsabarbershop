@@ -8,3 +8,4 @@ artifacts/
 *.tsbuildinfo
 .vercel/
 public/images/details/optimized/
+.grsa-preview-key

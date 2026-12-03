@@ -81,6 +81,7 @@ export interface Settings {
   retention_days: number
 }
 export interface Studio {
+  previewCalendar?: boolean
   settings: Settings
   services: Service[]
   staff: Staff[]

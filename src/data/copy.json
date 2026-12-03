@@ -126,7 +126,11 @@
     "today": "Danas",
     "save": "Sačuvaj",
     "minute": "min",
-    "meta": "Hair Studio Grša u Subotici. Usluge, radovi, kontakt i zakazivanje termina."
+    "meta": "Hair Studio Grša u Subotici. Usluge, radovi, kontakt i zakazivanje termina.",
+    "trialBooking": "Probno zakazivanje u privatnom pregledu. Koristite izmišljene podatke. Ovaj kalendar je odvojen od kalendara salona.",
+    "nextAvailable": "Prvi slobodan termin",
+    "noAvailability": "Nema slobodnih termina u periodu za zakazivanje.",
+    "notListed": "Nije navedeno"
   },
   "hu": {
     "home": "Főoldal",
@@ -255,7 +259,11 @@
     "today": "Ma",
     "save": "Mentés",
     "minute": "perc",
-    "meta": "Hair Studio Grša fodrászat Szabadkán. Szolgáltatások, munkák, elérhetőség és időpontfoglalás."
+    "meta": "Hair Studio Grša fodrászat Szabadkán. Szolgáltatások, munkák, elérhetőség és időpontfoglalás.",
+    "trialBooking": "Próbafoglalás a privát előnézetben. Használj mintaadatokat. Ez a naptár külön fut a szalonétól.",
+    "nextAvailable": "Következő szabad időpont",
+    "noAvailability": "A foglalható időszakban nincs szabad időpont.",
+    "notListed": "Nincs megadva"
   },
   "en": {
     "home": "Home",
@@ -384,6 +392,10 @@
     "today": "Today",
     "save": "Save",
     "minute": "min",
-    "meta": "Hair Studio Grša in Subotica. Services, studio work, directions and appointment booking."
+    "meta": "Hair Studio Grša in Subotica. Services, studio work, directions and appointment booking.",
+    "trialBooking": "Trial booking in the private preview. Use sample details. This calendar is separate from the salon’s calendar.",
+    "nextAvailable": "Next available appointment",
+    "noAvailability": "No appointments are available within the booking window.",
+    "notListed": "Not listed"
   }
 }

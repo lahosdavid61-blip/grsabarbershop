@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Map as GLMap, GeoJSONSource } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { words } from '@/lib/copy'
-import { google } from '@/lib/base'
+import { phoneText, google } from '@/lib/base'
 import { localDay, locale, zone, type Lang, type Settings, type Studio } from '@/lib/types'
 import { Icon } from './Art'
 const city: [number, number] = [19.66667, 46.1]
@@ -69,7 +69,7 @@ export function Hours({ studio, lang }: { studio: Studio; lang: Lang }) {
                 )}
                 {studio.holidays.some((h) => h.day === key) && <small> · {t.specialHours}</small>}
               </dt>
-              <dd>{ranges.length ? ranges.map((p) => p.join(' – ')).join(', ') : t.closedDay}</dd>
+              <dd>{ranges.length ? ranges.map((p) => p.join(' – ')).join(', ') : (!studio.holidays.some(h => h.day === key) && studio.hours.some(h => h.id === 'profile-1') ? t.notListed : t.closedDay)}</dd>
             </div>
           )
         })}
@@ -97,7 +97,7 @@ export function MapPanel({
     inView = useRef(false),
     abort = useRef<AbortController | null>(null),
     [seen, setSeen] = useState(false),
-    [interactive, setInteractive] = useState(false),
+    [interactive, setInteractive] = useState(true),
     [failed, setFail] = useState(false),
     [routing, setRouting] = useState(false),
     [routeError, setRouteError] = useState(false)
@@ -125,7 +125,7 @@ export function MapPanel({
     let dead = false
     let instance: GLMap | undefined
     setFail(false)
-    setInteractive(false)
+    setInteractive(true)
     setRouteError(false)
     import('maplibre-gl')
       .then((gl) => {
@@ -146,13 +146,10 @@ export function MapPanel({
         const m = instance
         map.current = m
         m.scrollZoom.disable()
-        m.dragPan.disable()
-        m.touchZoomRotate.disable()
-        m.doubleClickZoom.disable()
-        m.keyboard.disable()
+        m.touchZoomRotate.disableRotation()
         m.boxZoom.disable()
         m.dragRotate.disable()
-        m.getCanvas().tabIndex = -1
+        m.getCanvas().tabIndex = 0
         m.on('error', () => {
           if (!dead && !m.isStyleLoaded()) setFail(true)
         })
@@ -338,7 +335,7 @@ export function MapPanel({
         )}
         {consent && seen && !failed && (
           <div className="map-tools">
-            <button onClick={toggle}>{interactive ? t.mapOff : t.mapOn}</button>
+            <button aria-pressed={interactive} onClick={toggle}>{interactive ? t.mapOff : t.mapOn}</button>
             <button aria-label={t.zoomIn} onClick={() => map.current?.zoomIn({ duration: 0 })}>
               +
             </button>
@@ -385,7 +382,7 @@ export function Visit({
       <div className="visit-info">
         <div>
           <h3>{t.location}</h3>
-          <p>{has ? s.address : t.mapNote}</p>
+          <p>{s.address || t.mapNote}</p>
           <a
             href={
               has
@@ -393,13 +390,13 @@ export function Visit({
                   s.latitude +
                   ',' +
                   s.longitude
-                : google
+                : s.address ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.address) : google
             }
             target="_blank"
             rel="noreferrer"
             className="textlink"
           >
-            {has ? t.directions : t.google}
+            {s.address ? t.directions : t.google}
             <Icon name="diagonal" />
           </a>
           {has && (
@@ -440,7 +437,7 @@ export function Visit({
         <div>
           <h3>{t.contact}</h3>
           <a className="contact-detail" href={'tel:' + s.phone}>
-            {s.phone.replace('+381612095002', '+381 61 209 5002')}
+            {phoneText(s.phone)}
           </a>
           <a className="contact-detail" href={'mailto:' + s.email}>
             {s.email}

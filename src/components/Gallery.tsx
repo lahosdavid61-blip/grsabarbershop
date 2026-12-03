@@ -4,7 +4,15 @@ import { words } from '@/lib/copy'
 import { instagram } from '@/lib/base'
 import { type Asset, type Lang } from '@/lib/types'
 import { Comb, Icon } from './Art'
+import posts from '@/data/instagram-gallery.json'
 import { Dialog } from './Dialog'
+type GalleryPhoto = Asset & { source?: string; image?: string }
+const instagramPhotos: GalleryPhoto[] = posts.map(({ id, caption }) => ({
+  id, caption, kind: 'gallery', category: 'haircuts', published: true, pair_id: null,
+  source: instagram + 'p/' + id + '/', image: '/images/haircuts/' + id + '.webp',
+}))
+const photoUrl = (photo: GalleryPhoto) => photo.image ?? '/media/' + photo.id
+
 export function Gallery({
   assets,
   lang,
@@ -19,7 +27,8 @@ export function Gallery({
     [index, setIndex] = useState<number | null>(null),
     [split, setSplit] = useState(50),
     touch = useRef(0)
-  const set = assets.filter((a) => ['gallery', 'before', 'after'].includes(a.kind)),
+  const uploaded = assets.filter((a) => ['gallery', 'before', 'after'].includes(a.kind)),
+    set: GalleryPhoto[] = uploaded.length ? uploaded : instagramPhotos,
     cats = Array.from(new Set(set.map((a) => a.category)))
   const shown = (filter === 'all' ? set : set.filter((a) => a.category === filter)).slice(
     0,
@@ -54,16 +63,6 @@ export function Gallery({
     setIndex((i) => ((i ?? 0) + n + length) % length)
     setSplit(50)
   }
-  if (!set.length)
-    return (
-      <div className="gallery-direct">
-        <Icon name="instagram" size={32} />
-        <p>{t.galleryNote}</p>
-        <a className="textlink" href={instagram} target="_blank" rel="noreferrer">
-          @hair_studio_grsa <Icon name="diagonal" />
-        </a>
-      </div>
-    )
   return (
     <>
       {!preview && cats.length > 1 && (
@@ -86,13 +85,14 @@ export function Gallery({
               setSplit(50)
             }}
           >
-            <img src={'/media/' + a.id} alt={a.caption[lang]} loading="lazy" />
+            <img src={photoUrl(a)} alt={a.caption[lang]} loading="lazy" />
             <span>
               {a.caption[lang]} <Icon name="diagonal" />
             </span>
           </button>
         ))}
       </div>
+      {!preview && <a className="textlink" href={instagram} target="_blank" rel="noreferrer">@hair_studio_grsa <Icon name="diagonal" /></a>}
       {active && basePhoto && (
         <Dialog label={t.gallery} close={() => setIndex(null)} className="viewer">
           <div className="viewer-inner">
@@ -114,19 +114,21 @@ export function Gallery({
             >
               <div className="viewer-img">
                 <img
-                  src={'/media/' + basePhoto.id}
+                  src={photoUrl(basePhoto)}
                   alt={basePhoto.caption[lang]}
                 />
                 {afterPhoto && (
                   <img
                     className="pair"
-                    src={'/media/' + afterPhoto.id}
+                    src={photoUrl(afterPhoto)}
                     alt={t.after + ' · ' + afterPhoto.caption[lang]}
                     style={{ clipPath: 'inset(0 ' + (100 - split) + '% 0 0)' }}
                   />
                 )}
               </div>
-              <figcaption>{active.caption[lang]}</figcaption>
+              <figcaption>{active.caption[lang]} {active.source && (
+                <a href={active.source} target="_blank" rel="noreferrer">@hair_studio_grsa</a>
+              )}</figcaption>
             </figure>
             {pair && (
               <label>
