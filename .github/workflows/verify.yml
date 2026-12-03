@@ -30,6 +30,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Check the configured Codespaces image
+        run: docker manifest inspect "$(node -p "require('./.devcontainer/devcontainer.json').image")" >/dev/null
       - name: Install dependencies
         run: npm ci
       - run: npm run lint

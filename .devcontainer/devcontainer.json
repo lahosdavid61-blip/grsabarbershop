@@ -1,6 +1,6 @@
 {
   "name": "Grša · Private preview",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-24-bookworm",
   "postCreateCommand": "npm ci && npm run build",
   "postStartCommand": "bash .devcontainer/start-preview.sh",
   "waitFor": "postStartCommand",
