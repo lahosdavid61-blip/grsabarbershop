@@ -39,6 +39,16 @@ jobs:
       - run: npm run test:db
       - run: npm run build
       - run: npm run typecheck
+      - name: Exercise the isolated Codespaces calendar
+        run: |
+          compose=(docker compose -f .devcontainer/compose.yaml)
+          "${compose[@]}" up -d --wait db
+          "${compose[@]}" run --rm -T --user "$(id -u):$(id -g)" --workdir "/workspaces/$(basename "$PWD")" -e SITE_ORIGIN=http://127.0.0.1:3000 web bash -ec '
+            bash .devcontainer/start-preview.sh
+            node tests/preview-calendar.mjs
+            node .devcontainer/prepare-calendar.mjs
+            node tests/preview-calendar.mjs --check
+          '
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Assemble visual review
@@ -52,16 +62,6 @@ jobs:
           export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
           npx --yes lighthouse@12.8.2 http://127.0.0.1:3000/sr --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility --output=json --output-path=artifacts/lighthouse-mobile.json
           node scripts/mobile-results.mjs
-      - name: Exercise the isolated Codespaces calendar
-        run: |
-          compose=(docker compose -f .devcontainer/compose.yaml)
-          "${compose[@]}" up -d --wait db
-          "${compose[@]}" run --rm -T --user "$(id -u):$(id -g)" --workdir "/workspaces/$(basename "$PWD")" -e SITE_ORIGIN=http://127.0.0.1:3000 web bash -ec '
-            bash .devcontainer/start-preview.sh
-            node tests/preview-calendar.mjs
-            node .devcontainer/prepare-calendar.mjs
-            node tests/preview-calendar.mjs --check
-          '
       - name: Report failed browser assertions
         if: "failure() && hashFiles('test-results/**/error-context.md') != ''"
         run: find test-results -name error-context.md -exec head -c 4500 {} \;

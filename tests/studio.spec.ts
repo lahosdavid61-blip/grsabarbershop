@@ -212,11 +212,13 @@ test('approved map, route consent, provider failure and revocation', async ({ pa
     expect(tileRequests).toBe(1)
     const marker = page.locator('.map-marker')
     await page.waitForTimeout(1000) // let the initial camera settle before measuring a user drag
-    const initial = await marker.boundingBox()
     const canvas = page.locator('.gl-map canvas')
     await canvas.scrollIntoViewIfNeeded()
+    const initial = await marker.boundingBox()
     const bounds = (await canvas.boundingBox())!
     const x = bounds.x + bounds.width * .35, y = bounds.y + bounds.height * .4
+    await expect.poll(() => page.evaluate(([cx, cy]) =>
+      document.elementFromPoint(cx, cy)?.tagName, [x, y])).toBe('CANVAS')
     await page.mouse.move(x, y)
     await page.mouse.down()
     await page.mouse.move(x + 70, y + 30, { steps: 10 })
