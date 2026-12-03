@@ -280,12 +280,54 @@ test('studio opening uses the supplied logo, waits for assets and restarts on re
   await expect(opening).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'hu')
   await expect(opening).toBeHidden()
+  await page.evaluate(() => {
+    history.replaceState(history.state, '', '/hu?from=test#main')
+    scrollTo(0, document.body.scrollHeight)
+  })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(page).toHaveURL(/\/hu$/)
   await expect(opening).toBeVisible()
   await expect(opening.locator('.opening-rule')).toBeVisible()
   await expect(opening).toBeHidden()
   await expect(page.locator('.mast .brand-image')).toBeVisible()
   const logo = await page.locator('.mast .brand-image').evaluate((img: HTMLImageElement) => img.naturalWidth)
   expect(logo).toBe(150)
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('a slow hero keeps the gate until its deadline and missing scripts leave the site usable', async ({ page, browser }) => {
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      const root = document.documentElement
+      if (!root) return
+      const start = root.getAttribute('data-studio-loading')
+      if (start !== null) {
+        performance.mark('opening-start', { startTime: Number(start) })
+      } else if (performance.getEntriesByName('opening-start').length && !performance.getEntriesByName('opening-end').length) {
+        performance.mark('opening-end')
+      }
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-studio-loading'] })
+  })
+  let release!: () => void
+  const delay = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/images/details/optimized/**', async route => { await delay; await route.continue() })
+  try {
+    await page.goto('/sr', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('.opening')).toBeVisible()
+    await expect(page.locator('.opening')).toBeHidden({ timeout: 6000 })
+    const duration = await page.evaluate(() => performance.measure('opening', 'opening-start', 'opening-end').duration)
+    expect(duration).toBeGreaterThanOrEqual(2800)
+    expect(duration).toBeLessThan(4000)
+  } finally {
+    release()
+  }
+  const staticPage = await browser.newPage({ javaScriptEnabled: false })
+  try {
+    await staticPage.goto(host + '/en/services')
+    await expect(staticPage.locator('.opening')).toBeHidden()
+    await expect(staticPage.locator('main h1')).toBeVisible()
+  } finally {
+    await staticPage.close()
+  }
 })

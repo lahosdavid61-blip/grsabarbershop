@@ -238,14 +238,13 @@
     "confidence": "unknown"
   },
   "logo": {
-    "value": null,
+    "value": "/brand/grsa.jpg",
     "source": [
-      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
       "https://www.instagram.com/hair_studio_grsa/"
     ],
-    "checked": "2026-12-02",
-    "status": "owner-confirmation-required",
-    "confidence": "unknown"
+    "checked": "2026-12-03",
+    "status": "requester-supplied",
+    "confidence": "high"
   },
   "portfolio": {
     "value": null,
@@ -288,14 +287,16 @@
     "confidence": "unknown"
   },
   "brandColors": {
-    "value": null,
+    "value": [
+      "black",
+      "gold"
+    ],
     "source": [
-      "https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv",
       "https://www.instagram.com/hair_studio_grsa/"
     ],
-    "checked": "2026-12-02",
-    "status": "owner-confirmation-required",
-    "confidence": "unknown"
+    "checked": "2026-12-03",
+    "status": "requester-supplied",
+    "confidence": "high"
   },
   "existingSlogan": {
     "value": null,

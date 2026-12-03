@@ -7,11 +7,11 @@ export const openingScript = `(() => {
   const reload = nav ? nav.type === 'reload' : performance.navigation?.type === 1
   const home = '/' + path[1]
   const returning = location.hash === '#grsa-reload'
-  if (reload && (location.pathname !== home || location.search || location.hash)) {
+  if (reload && location.pathname !== home) {
     location.replace(home + '#grsa-reload')
     return
   }
-  if (returning) history.replaceState(history.state, '', home)
+  if (returning || (reload && (location.search || location.hash))) history.replaceState(history.state, '', home)
   if (reload || returning) {
     history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
@@ -21,7 +21,7 @@ export const openingScript = `(() => {
     first = !sessionStorage.getItem('grsa-visited')
     sessionStorage.setItem('grsa-visited', '1')
   } catch {}
-  if (!first && !reload && !returning || nav?.type === 'back_forward') return
+  if ((!first && !reload && !returning) || nav?.type === 'back_forward') return
   root.dataset.studioLoading = String(performance.now())
   const clear = () => { delete root.dataset.studioLoading }
   setTimeout(clear, 2950)
