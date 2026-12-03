@@ -83,8 +83,9 @@ export function StudioSite({
     [menu, setMenu] = useState(false),
     [preferences, setPrefs] = useState(false),
     [maps, setMaps] = useState(false),
-    [barHidden, setBarHidden] = useState(false)
-  const footer = useRef<HTMLElement>(null),
+    [barHidden, setBarHidden] = useState(page === 'home')
+  const heroAction = useRef<HTMLAnchorElement>(null),
+    footer = useRef<HTMLElement>(null),
     plate = useRef<HTMLElement>(null),
     t = words(lang),
     s = studio.settings
@@ -108,10 +109,18 @@ export function StudioSite({
   }, [])
   useEffect(() => {
     if (!footer.current) return
-    const io = new IntersectionObserver(([e]) => setBarHidden(e.isIntersecting))
+    const visible = new Set<Element>()
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target)
+        else visible.delete(entry.target)
+      }
+      setBarHidden(visible.size > 0)
+    })
     io.observe(footer.current)
+    if (heroAction.current) io.observe(heroAction.current)
     return () => io.disconnect()
-  }, [])
+  }, [page])
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -185,6 +194,7 @@ export function StudioSite({
   const bookButton = (
     <a
       href={bookHref}
+      ref={heroAction}
       className="button booking-cta"
       onPointerMove={(e) => {
         if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion:reduce)').matches)

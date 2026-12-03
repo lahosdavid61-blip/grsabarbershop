@@ -1285,6 +1285,16 @@ dialog::backdrop {
     display: none;
   }
 }
+@media (min-width: 701px) and (max-width: 940px) {
+  .hero {
+    min-height: 0;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .hero .plate-image {
+    aspect-ratio: 0.82;
+    max-height: 30rem;
+  }
+}
 @media (max-width: 700px) {
   :root {
     --edge: clamp(1rem, 5vw, 2rem);
@@ -1323,14 +1333,8 @@ dialog::backdrop {
     margin: 1rem 0;
   }
   .hero h1 span {
-    display: inline;
-    max-width: none;
-  }
-  .hero h1 span:not(:last-child):after {
-    content: ' ';
-  }
-  .hero h1 span:last-child {
     display: block;
+    max-width: max-content;
   }
   .hero-actions {
     gap: 1rem;
