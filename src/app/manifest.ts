@@ -11,12 +11,12 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     short_name: 'Hair Studio Grša',
     start_url: '/',
     display: 'standalone',
-    background_color: '#f1eee6',
-    theme_color: '#252722',
+    background_color: '#090806',
+    theme_color: '#090806',
     icons: logo ? [192, 512].map(size => ({
       src: '/media/' + logo.id + '?icon=' + size,
       sizes: size + 'x' + size,
       type: 'image/png',
-    })) : [],
+    })) : [{ src: '/brand/grsa.jpg', sizes: '150x150', type: 'image/jpeg' }],
   }
 }

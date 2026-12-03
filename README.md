@@ -2,9 +2,11 @@
 
 A three-language booking and portfolio site for Hair Studio Grša in Subotica. Serbian Latin opens by default. Hungarian and English have shareable routes. The unconfigured site opens with contact booking, the supplied Instagram profile and an editorial still life of scissors and a comb.
 
-![Hair Studio Grša desktop homepage](research/previews/desktop.jpg)
+## Privát előnézet
 
-[Mobile preview](research/previews/mobile.jpg) · [Responsive and language previews](research/previews/responsive-matrix.jpg) · [Verification results](research/testing.md)
+[Weboldal megnyitása a saját GitHub Codespace-ben](https://codespaces.new/lahosdavid61-blip/grsabarbershop?quickstart=1)
+
+Jelentkezz be a GitHubra, majd válaszd a **Create codespace** vagy **Resume codespace** gombot. Az első indítás telepíti és felépíti az alkalmazást. A **Ports** fülön a **3000** melletti földgömb nyitja meg az oldalt. A port alapértelmezett láthatósága **Private**. A személyes előnézet addig érhető el, amíg a Codespace fut.
 
 ## Run locally
 

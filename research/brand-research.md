@@ -12,7 +12,7 @@ Research date: 2 December 2026. The machine-readable claim register records sour
 | Google listing | Knowledge Graph /g/11zd89k_nv | Link supplied in the brief. The search surface did not reveal verifiable hours, ratings or review text. |
 | City map center | 46.10000 N, 19.66667 E | GeoNames city record, high. This is the center for the Subotica overview. |
 | Booking and payments | Telephone contact published, site prices use RSD when entered | No confirmed live inventory, existing booking platform, service menu, prices, durations, or cancellation policy. |
-| Brand | The Precision Cut is the project's art direction. The hero line is commissioned interface copy. | Existing slogan, original brand colors and approved image originals require confirmation. |
+| Brand | The Precision Cut is the project's art direction. The hero line is commissioned interface copy. | Existing slogan, the supplied black-and-gold mark and matching Cinzel headline treatment are recorded in the asset manifest. Portfolio images await approval. |
 
 Primary lookup links: [Google listing](https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv), [Instagram](https://www.instagram.com/hair_studio_grsa/), [CompanyWall](https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY), [Dun & Bradstreet](https://www.dnb.com/business-directory/rs/severno-backi/personal-care-services/companies), [Subotica geographic record](https://www.geonames.org/3189595/subotica.html).
 

@@ -1,0 +1,23 @@
+{
+  "name": "Grša · Private preview",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "postCreateCommand": "npm ci && npm run build",
+  "postStartCommand": "bash .devcontainer/start-preview.sh",
+  "waitFor": "postStartCommand",
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Grša · Private website",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "containerEnv": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "ALLOW_INDEXING": "false"
+  }
+}

@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --paper: #f1eee6;
-  --panel: #e9e5da;
-  --ink: #20211d;
-  --muted: #595c55;
-  --line: #bdbbb0;
-  --accent: #854729;
-  --action: #252722;
-  --on-action: #faf5e9;
-  --band: #252823;
-  --on-band: #f4f0e5;
-  --frame: #dcd8cb;
-  --focus: #a34d22;
-  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --paper: #fff8e2;
+  --panel: #f0e7cf;
+  --ink: #16130e;
+  --muted: #655a48;
+  --line: #c6b68f;
+  --accent: #795407;
+  --action: #16120c;
+  --on-action: #fff8e2;
+  --band: #090805;
+  --on-band: #f5d27a;
+  --frame: #ded0ab;
+  --focus: #855c05;
+  --display: 'Cinzel', Georgia, serif;
   --body: 'DM Sans', Arial, sans-serif;
   --edge: clamp(1rem, 5vw, 5rem);
   --gap: clamp(1rem, 2.2vw, 2.5rem);
@@ -20,18 +20,18 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: #191b18;
-  --panel: #242721;
-  --ink: #f0ecdf;
-  --muted: #b6b8ab;
-  --line: #51544a;
-  --accent: #d8a481;
-  --action: #e4c6a6;
-  --on-action: #25221d;
-  --band: #d8d5c6;
-  --on-band: #262820;
-  --frame: #363a31;
-  --focus: #ffd19a;
+  --paper: #090806;
+  --panel: #15120d;
+  --ink: #fff3d6;
+  --muted: #c8bfa9;
+  --line: #49412e;
+  --accent: #f1c047;
+  --action: #f1c047;
+  --on-action: #151006;
+  --band: #19150c;
+  --on-band: #f2cf74;
+  --frame: #30281a;
+  --focus: #ffda7e;
 }
 * {
   box-sizing: border-box;
@@ -62,13 +62,13 @@ h3 {
 }
 h1,
 h2,
-.brand-type b,
 .contact-detail:first-of-type,
 .byline b {
   font-family: var(--display);
 }
 h2 {
-  font-size: clamp(2.35rem, 5.15vw, 5.1rem);
+  font-size: clamp(1.85rem, 4.2vw, 4rem);
+  overflow-wrap: anywhere;
   line-height: 1;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -158,28 +158,19 @@ body:has(dialog[open]) {
   max-width: 1800px;
   margin: auto;
 }
-.brand,
-.brand-type {
+.brand {
   display: inline-flex;
   align-items: center;
-  text-decoration: none;
-}
-.brand-type {
-  gap: 0.56rem;
-}
-.brand-type b {
-  font-size: 2.85rem;
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-}
-.brand-type small {
-  font: 600 0.66rem/1.06 var(--body);
-  letter-spacing: 0.02em;
 }
 .brand-image {
+  display: block;
+  width: auto;
+  height: 3.5rem;
   object-fit: contain;
-  max-width: 9rem;
-  max-height: 3.2rem;
+}
+.foot-top .brand-image { height: 4rem; }
+@media (max-width: 700px) {
+  .mast .brand-image { height: 3rem; }
 }
 .desktop-nav,
 .tools,
@@ -333,8 +324,8 @@ body:has(dialog[open]) {
   background: var(--line);
 }
 .hero h1 {
-  font-size: clamp(4.7rem, 7.9vw, 9.1rem);
-  line-height: 0.895;
+  font-size: clamp(3.1rem, 5.5vw, 6.8rem);
+  line-height: 1.04;
   letter-spacing: -0.037em;
   margin: clamp(1.6rem, 3vw, 3.2rem) 0 clamp(1.3rem, 2.4vw, 2.4rem);
 }
@@ -391,7 +382,7 @@ body:has(dialog[open]) {
   z-index: 1;
   width: 1.15rem;
   height: 1.15rem;
-  border-color: #33392e;
+  border-color: #51401e;
   border-style: solid;
   opacity: 0.75;
   pointer-events: none;
@@ -668,7 +659,7 @@ body:has(dialog[open]) {
   position: absolute;
   top: 34%;
   left: 8%;
-  font: 600 clamp(2.7rem, 5.6vw, 6rem) / 1 var(--display);
+  font: 600 clamp(1.9rem, 4.3vw, 4.8rem) / 1 var(--display);
   color: var(--ink);
   background: var(--panel);
   padding: 0.05em 0.12em;
@@ -704,7 +695,7 @@ body:has(dialog[open]) {
   height: 38px;
   border: 2px solid #f0eadc;
   border-radius: 50%;
-  background-color: #71432d;
+  background-color: #906713;
   background-size: cover;
 }
 .gl-map.failed {
@@ -1058,76 +1049,44 @@ dialog::backdrop {
 .menu-dialog .round {
   float: right;
 }
-.intro-cut {
-  pointer-events: none;
+.opening { display: none; }
+html[data-studio-loading] { overflow: hidden; }
+html[data-studio-loading] #studio-surface { visibility: hidden; }
+html[data-studio-loading] .opening {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 100;
   display: grid;
-  align-content: center;
+  place-content: center;
   justify-items: center;
+  gap: 1.5rem;
+  background: #050503;
 }
-.intro-cut > div {
-  position: absolute;
-  inset: 0 0 50%;
-  background: var(--paper);
-  border-bottom: 1px solid var(--accent);
-  animation: cut-top 0.61s both;
+.opening .brand-image {
+  width: clamp(7rem, 24vw, 9.375rem);
+  height: auto;
+  max-height: 9.375rem;
 }
-.intro-cut > div:nth-child(2) {
-  inset: 50% 0 0;
-  border: 0;
-  animation-name: cut-bottom;
+.opening-rule {
+  width: 3.75rem;
+  height: 1px;
+  overflow: hidden;
+  background: #514223;
 }
-.intro-cut > span {
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  animation: cut-brand 0.61s both;
+.opening-rule::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: #edbc45;
+  transform-origin: left;
+  animation: opening-rule 2.3s cubic-bezier(.3,.6,.25,1) both;
 }
-.intro-cut .blade,
+@keyframes opening-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .success-cut .blade {
   transform-origin: 44px 27px;
-  animation: snip 0.43s both;
+  animation: snip .43s both;
 }
-.intro-cut .second,
-.success-cut .second {
-  animation-name: snip-other;
-}
-.intro-cut[data-phase='waiting'] > div,
-.intro-cut[data-phase='waiting'] > span,
-.intro-cut[data-phase='waiting'] .blade {
-  animation-play-state: paused;
-}
-@keyframes cut-top {
-  0%,
-  35% {
-    transform: none;
-  }
-  100% {
-    transform: translateY(-101%);
-  }
-}
-@keyframes cut-bottom {
-  0%,
-  35% {
-    transform: none;
-  }
-  100% {
-    transform: translateY(101%);
-  }
-}
-@keyframes cut-brand {
-  0%,
-  32% {
-    opacity: 1;
-  }
-  65%,
-  100% {
-    opacity: 0;
-  }
-}
+.success-cut .second { animation-name: snip-other; }
 @keyframes snip {
   0% {
     transform: rotate(7deg);
@@ -1279,7 +1238,7 @@ dialog::backdrop {
     gap: 2rem;
   }
   .hero h1 {
-    font-size: clamp(4.1rem, 8.2vw, 7rem);
+    font-size: clamp(2.3rem, 4.9vw, 4.6rem);
   }
   .sheet-contact {
     display: block;
@@ -1312,9 +1271,6 @@ dialog::backdrop {
     min-height: 4.2rem;
     padding-block: 0.45rem;
   }
-  .brand-type b {
-    font-size: 2.4rem;
-  }
   .desktop-nav {
     display: none;
   }
@@ -1337,8 +1293,8 @@ dialog::backdrop {
     padding: 0;
   }
   .hero h1 {
-    font-size: clamp(3.85rem, 13.5vw, 6.3rem);
-    line-height: 0.94;
+    font-size: clamp(2.15rem, 9.2vw, 4.2rem);
+    line-height: 1.06;
     margin: 1rem 0;
   }
   .hero h1 span {
@@ -1479,7 +1435,7 @@ dialog::backdrop {
 }
 @media (max-width: 370px) {
   .hero h1 {
-    font-size: 3.65rem;
+    font-size: 9.2vw;
   }
   .hero-actions {
     gap: 0.7rem;
@@ -1510,9 +1466,7 @@ dialog::backdrop {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .intro-cut {
-    display: none;
-  }
+  .opening-rule::after { animation: none; }
   .plate-image img {
     transform: none;
   }

@@ -5,7 +5,7 @@ import { google, instagram } from '@/lib/base'
 import { storage } from '@/lib/client'
 import { words } from '@/lib/copy'
 import { languages, price, url, type Lang, type Page, type Studio } from '@/lib/types'
-import { Icon, Scissors, Clipper, Strand } from './Art'
+import { Icon, Clipper, Strand } from './Art'
 import { Booking, Manage } from './Booking'
 import { Gallery } from './Gallery'
 import { Visit } from './Visit'
@@ -14,18 +14,8 @@ function Brand({ studio, dark }: { studio: Studio; dark: boolean }) {
   const asset =
     (dark ? studio.assets.find((a) => a.kind === 'logo_dark') : undefined) ??
     studio.assets.find((a) => a.kind === 'logo')
-  return asset ? (
-    <img className="brand-image" src={'/media/' + asset.id} alt="Hair Studio Grša" />
-  ) : (
-    <span className="brand-type">
-      <b>Grša</b>
-      <small>
-        Hair
-        <br />
-        Studio
-      </small>
-    </span>
-  )
+  return <img className="brand-image" src={asset ? '/media/' + asset.id : '/brand/grsa.jpg'}
+    alt="Grša Hair Studio" width={150} height={150} />
 }
 const heroSizes = '(max-width: 700px) 90vw, (min-width: 1600px) 720px, 46vw'
 function toolSources(format: string, mobile: boolean) {
@@ -35,47 +25,26 @@ function toolSources(format: string, mobile: boolean) {
     .join(', ')
 }
 
-function Intro({ studio, dark }: { studio: Studio; dark: boolean }) {
-  const [phase, setPhase] = useState<'hidden' | 'waiting' | 'opening'>('hidden')
+function Opening({ studio, dark, lang }: { studio: Studio; dark: boolean; lang: Lang }) {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    try {
-      if (sessionStorage.getItem('grsa-cut')) return
-      sessionStorage.setItem('grsa-cut', '1')
-    } catch {
-      return
-    }
-    const image = document.querySelector<HTMLImageElement>('.hero-plate img')
-    if (!image || (image.complete && document.fonts.status === 'loaded')) return
+    const root = document.documentElement
+    if (!root.hasAttribute('data-studio-loading')) return
+    const started = Number(root.dataset.studioLoading)
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>('.opening img, .hero-plate img'))
     let active = true
-    let finish: ReturnType<typeof setTimeout>
-    setPhase('waiting')
-    const hardStop = setTimeout(() => {
-      active = false
-      setPhase('hidden')
-    }, 1250)
-    Promise.all([document.fonts.ready, image.decode()]).then(() => {
-      if (!active) return
-      if (document.hidden) { setPhase('hidden'); return }
-      setPhase('opening')
-      finish = setTimeout(() => setPhase('hidden'), 620)
-    }).catch(() => { if (active) setPhase('hidden') })
-    return () => {
-      active = false
-      clearTimeout(hardStop)
-      clearTimeout(finish)
-    }
+    let timer: ReturnType<typeof setTimeout> | undefined
+    Promise.allSettled([document.fonts.ready, ...images.map(image => image.decode())]).then(() => {
+      if (!active || !root.hasAttribute('data-studio-loading')) return
+      timer = setTimeout(() => { delete root.dataset.studioLoading }, Math.max(0, 2300 - (performance.now() - started)))
+    })
+    return () => { active = false; clearTimeout(timer) }
   }, [])
-  return phase !== 'hidden' ? (
-    <div className="intro-cut" data-phase={phase} aria-hidden="true">
-      <div />
-      <div />
-      <span>
-        <Brand studio={studio} dark={dark} />
-        <Scissors />
-      </span>
+  return (
+    <div className="opening" role="status" aria-label={{ sr: 'Učitavanje', hu: 'Betöltés', en: 'Loading' }[lang]}>
+      <Brand studio={studio} dark={dark} />
+      <span className="opening-rule" aria-hidden="true" />
     </div>
-  ) : null
+  )
 }
 export function StudioSite({
   initialLang,
@@ -105,15 +74,6 @@ export function StudioSite({
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark')
     setMaps(storage('maps') === 'yes')
-    const mq = matchMedia('(prefers-color-scheme:dark)')
-    const sync = () => {
-      if (!storage('theme')) {
-        document.documentElement.dataset.theme = mq.matches ? 'dark' : 'light'
-        setDark(mq.matches)
-      }
-    }
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
   }, [])
   useEffect(() => {
     if (!footer.current) return
@@ -336,11 +296,13 @@ export function StudioSite({
           media={mobile ? '(max-width: 700px)' : '(min-width: 701px)'}
           imageSrcSet={toolSources('avif', mobile)} imageSizes={heroSizes} />
       ))}
+      <Opening studio={studio} dark={dark} lang={lang} />
+      <div id="studio-surface">
       <a className="skip" href="#main">
         {t.skip}
       </a>
       <header className="mast">
-        <a className="brand" href={url(lang)} aria-label={(studio.assets.some(a => a.kind === 'logo') ? 'Hair Studio Grša' : 'Grša Hair Studio') + ' · ' + t.home}>
+        <a className="brand" href={url(lang)} aria-label={'Grša Hair Studio' + ' · ' + t.home}>
           <Brand studio={studio} dark={dark} />
         </a>
         <nav aria-label={t.menu} className="desktop-nav">
@@ -382,7 +344,6 @@ export function StudioSite({
       <main id="main" tabIndex={-1}>
         {home ? (
           <>
-            <Intro studio={studio} dark={dark} />
             <section className="hero wrap">
               <div className="hero-copy">
                 <p className="eyebrow">
@@ -628,6 +589,7 @@ export function StudioSite({
           </div>
         </Dialog>
       )}
+      </div>
     </>
   )
 }

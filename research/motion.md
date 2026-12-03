@@ -2,7 +2,7 @@
 
 | Interaction | Implementation |
 | --- | --- |
-| First Cut | Once per session, show the scissors while critical assets are loading, then part the panels as the hero and fonts become ready. A warm visit skips the overlay. A 1.25 second upper bound fails open. The decorative layer has no hit targets and never gates the underlying interface. |
+| Studio opening | The first visit in a tab and every document reload show the studio logo. The loader waits for the logo, hero image and fonts, with a 2.3-second minimum and a 2.95-second fail-open timeout. Refreshing a visitor page returns to its language homepage. Reduced-motion mode keeps the mark still. |
 | Hero | A clipped image plane and staggered, masked headline reveal. Fine pointer movement shifts the frame by at most three pixels per axis. Coarse pointers get a four-pixel, viewport-bound scroll shift. |
 | Price sheet | IntersectionObserver initiates a single movement of the clipper body, a short blade oscillation and an inline wipe of the list. |
 | Section transitions | A few section headings use a single clipping motion. The hair-strand paths draw around inside-page headlines. |

@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ...(darkLogo ? [{ url: '/media/' + darkLogo.id + '?icon=32', media: '(prefers-color-scheme: dark)' }] : []),
       ],
       apple: [{ url: '/media/' + logo.id + '?icon=180', sizes: '180x180' }],
-    }} : {}),
+    }} : { icons: { icon: '/brand/grsa.jpg', apple: '/brand/grsa.jpg' } }),
     robots: { index: process.env.ALLOW_INDEXING === 'true' && page !== 'manage', follow: true },
     ...(origin
       ? {

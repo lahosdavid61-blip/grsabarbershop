@@ -10,6 +10,9 @@ const host = 'http://127.0.0.1:3000'
 test('public pages, 36 responsive views, themes, languages and fallbacks', async ({ page }) => {
   await mkdir('artifacts/screens', { recursive: true })
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem('grsa-test-saved')) localStorage.setItem('grsa-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  })
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {
@@ -18,6 +21,7 @@ test('public pages, 36 responsive views, themes, languages and fallbacks', async
       for (const theme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme: theme })
         await page.goto('/' + l)
+        await expect(page.locator('.opening')).toBeHidden()
         await page.locator('.hero-plate img').evaluate((img: HTMLImageElement) => img.decode())
         await page.evaluate(() => document.fonts.ready.then(() => true))
         await expect(page.getByRole('heading', { level: 1 })).toContainText(copy[l].headline1)
@@ -45,9 +49,11 @@ test('public pages, 36 responsive views, themes, languages and fallbacks', async
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.getByRole('button', { name: copy.en.reject }).click()
   await expect(page.locator('.gl-map')).toHaveCount(0)
+  await page.evaluate(() => sessionStorage.setItem('grsa-test-saved', '1'))
   await page.getByRole('button', { name: copy.en.theme }).click()
   const theme = await page.locator('html').getAttribute('data-theme')
-  await page.reload()
+  await page.reload({ waitUntil: 'commit' })
+  await expect(page).toHaveURL(/\/en$/)
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme!)
   expect(errors).toEqual([])
 })
@@ -255,4 +261,31 @@ test('approval mode, retry safety and unconfigured notification channels', async
     await clean(pool)
     await pool.end()
   }
+})
+
+test('studio opening uses the supplied logo, waits for assets and restarts on reload', async ({ page }) => {
+  await page.goto('/hu/gallery', { waitUntil: 'domcontentloaded' })
+  const opening = page.locator('.opening')
+  await expect(opening).toBeVisible()
+  await expect(opening.locator('img')).toHaveAttribute('src', '/brand/grsa.jpg')
+  await expect(opening).toBeHidden()
+  await expect(page).toHaveURL(/\/hu\/gallery$/)
+  await page.locator('.crumb').click()
+  await expect(opening).toBeHidden()
+
+  await page.goto('/hu/contact?from=test#details')
+  await expect(opening).toBeHidden()
+  await page.reload({ waitUntil: 'commit' })
+  await expect(page).toHaveURL(/\/hu$/)
+  await expect(opening).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hu')
+  await expect(opening).toBeHidden()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(opening).toBeVisible()
+  await expect(opening.locator('.opening-rule')).toBeVisible()
+  await expect(opening).toBeHidden()
+  await expect(page.locator('.mast .brand-image')).toBeVisible()
+  const logo = await page.locator('.mast .brand-image').evaluate((img: HTMLImageElement) => img.naturalWidth)
+  expect(logo).toBe(150)
 })
