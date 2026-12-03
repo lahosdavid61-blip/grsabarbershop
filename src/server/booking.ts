@@ -156,6 +156,7 @@ export async function change(
   return transaction(async (db) => {
     const a = await getAppointment(db, id),
       s = await settings(db)
+    if (a.status === action && (actor || action === 'cancelled')) return a
     if (
       !actor &&
       ((action === 'cancelled' && !a.canCancel) ||
@@ -163,10 +164,10 @@ export async function change(
         !['cancelled', 'move'].includes(action))
     )
       throw new Problem('policy', 409)
-    if (a.status === action) return a
     if (!['confirmed', 'pending'].includes(a.status)) throw new Problem('policy', 409)
     if (action === 'move') {
       if (!start) throw new Problem('invalid')
+      if (Date.parse(start) === new Date(a.starts).getTime()) return a
       await validateSlot(db, a.service_id, a.staff_id, start, id, !!actor)
       await db.query(
         'update studio.appointments a set starts=$2::timestamptz,ends=$2::timestamptz+make_interval(mins=>s.minutes),busy_from=$2::timestamptz-make_interval(mins=>s.buffer_before),busy_to=$2::timestamptz+make_interval(mins=>s.minutes+s.buffer_after),updated_at=clock_timestamp() from studio.services s where a.id=$1 and s.id=a.service_id',

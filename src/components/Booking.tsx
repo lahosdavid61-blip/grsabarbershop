@@ -277,6 +277,7 @@ export function Booking({
             {t.selection}
             <select
               required
+              aria-label={t.selection}
               value={service}
               onChange={(e) => {
                 setService(e.target.value)
@@ -300,6 +301,7 @@ export function Booking({
               {t.barber}
               <select
                 required
+                aria-label={t.barber}
                 value={staff}
                 onChange={(e) => {
                   setStaff(e.target.value)

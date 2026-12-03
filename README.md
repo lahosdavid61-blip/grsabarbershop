@@ -7,7 +7,7 @@ A three-language booking and portfolio site for Hair Studio Grša in Subotica. S
 Use Node.js 22.12 or newer, preferably Node 24. PostgreSQL 16 or a Supabase project is needed for editable records and appointments. The public contact site also runs without credentials.
 
 ~~~sh
-npm install
+npm ci
 cp .env.example .env.local
 npm run dev
 ~~~

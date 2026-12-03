@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 24
       - name: Install dependencies
-        run: if test -f package-lock.json; then npm ci; else npm install; fi
+        run: npm ci
       - run: npm run lint
       - run: npm run migrate
       - run: npm run test:db
@@ -38,9 +38,13 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Assemble visual review
+        if: "!cancelled() && hashFiles('artifacts/screens/1920-en-dark.png') != ''"
         run: node scripts/visual-review.mjs
         env:
           STUDIO_REVIEW_EXPORT: '1'
+      - name: Report failed browser assertions
+        if: failure()
+        run: find test-results -name error-context.md -exec head -c 4500 {} \;
       - uses: actions/upload-artifact@v4
         if: always()
         with:
