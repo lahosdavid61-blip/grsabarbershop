@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { cookies } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -6,6 +7,7 @@ import { languages, pages, url, type Page, type Lang } from '@/lib/types'
 import { words } from '@/lib/copy'
 import { studioData } from '@/server/db'
 import { instagram } from '@/lib/base'
+const readStudio = cache(studioData)
 export const dynamic = 'force-dynamic'
 type Props = { params: Promise<{ route?: string[] }> }
 function parse(parts: string[]) {
@@ -20,11 +22,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, page } = parse(parts),
     t = words(lang),
     origin = process.env.SITE_ORIGIN?.replace(/\/$/, '')
+  const studio = await readStudio()
+  const hero = studio.assets.find(a => a.kind === 'hero')
+  const logo = studio.assets.find(a => a.kind === 'logo')
+  const darkLogo = studio.assets.find(a => a.kind === 'logo_dark')
   const title = (page === 'home' ? t.city : t[page]) + ' | Hair Studio Grša',
-    image = (origin || '') + '/images/details/tool-study.jpg'
+    image = (origin || '') + (hero ? '/media/' + hero.id : '/images/details/tool-study.jpg')
   return {
     title,
     description: t.meta,
+    ...(logo ? { icons: {
+      icon: [
+        { url: '/media/' + logo.id + '?icon=32', sizes: '32x32', type: 'image/png' },
+        ...(darkLogo ? [{ url: '/media/' + darkLogo.id + '?icon=32', media: '(prefers-color-scheme: dark)' }] : []),
+      ],
+      apple: [{ url: '/media/' + logo.id + '?icon=180', sizes: '180x180' }],
+    }} : {}),
     robots: { index: process.env.ALLOW_INDEXING === 'true' && page !== 'manage', follow: true },
     ...(origin
       ? {
@@ -44,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'website',
       siteName: 'Hair Studio Grša',
       locale: { sr: 'sr_RS', hu: 'hu_HU', en: 'en_GB' }[lang],
-      images: [{ url: image, alt: t.toolAlt }],
+      images: [{ url: image, alt: hero?.caption[lang] ?? t.toolAlt }],
     },
   }
 }
@@ -55,7 +68,7 @@ export default async function PageView({ params }: Props) {
     redirect(url(languages.includes(saved as Lang) ? (saved as Lang) : 'sr'))
   }
   const { lang, page } = parse(parts),
-    studio = await studioData(),
+    studio = await readStudio(),
     s = studio.settings
   const schema = {
     '@context': 'https://schema.org',

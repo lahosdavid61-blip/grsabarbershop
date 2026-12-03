@@ -141,7 +141,7 @@ export function MapPanel({
           attributionControl: { compact: true },
           interactive: true,
           canvasContextAttributes: { antialias: false },
-          locale: { 'AttributionControl.ToggleAttribution': t.maps },
+          locale: { 'AttributionControl.ToggleAttribution': t.maps, 'Map.Title': t.cityMap },
         })
         const m = instance
         map.current = m

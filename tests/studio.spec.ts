@@ -154,3 +154,91 @@ test('authenticated administration, guest booking, persistence, policy and overl
     await pool.end()
   }
 })
+
+test('approved map, route consent, provider failure and revocation', async ({ page, context }) => {
+  const pool: Pool = testPool()
+  const settings = (await pool.query('select data from studio.settings')).rows[0].data
+  let tileRequests = 0, routeRequests = 0
+  try {
+    await pool.query('update studio.settings set data=$1', [
+      { ...settings, address: 'QA entrance', location_verified: true, latitude: 46.101, longitude: 19.667 },
+    ])
+    await context.grantPermissions(['geolocation'], { origin: host })
+    await context.setGeolocation({ latitude: 46.1, longitude: 19.666 })
+    await page.route('https://tiles.openfreemap.org/styles/positron', async route => {
+      tileRequests++
+      await route.fulfill({ json: {
+        version: 8, sources: {}, layers: [{ id: 'paper', type: 'background', paint: { 'background-color': '#eeeade' } }],
+      } })
+    })
+    await page.route('https://route-fixture.invalid/**', async route => {
+      routeRequests++
+      if (routeRequests === 1) {
+        await route.fulfill({ json: { routes: [{ geometry: { type: 'LineString', coordinates: [[19.666,46.1],[19.667,46.101]] } }] } })
+      } else {
+        await route.fulfill({ status: 503, json: {} })
+      }
+    })
+    await page.goto('/en/contact')
+    await expect(page.getByRole('link', { name: copy.en.directions })).toHaveAttribute('href', /destination=46\.101,19\.667$/)
+    expect(tileRequests).toBe(0)
+    await page.getByRole('button', { name: copy.en.mapLoad }).click()
+    await page.getByRole('button', { name: copy.en.allow, exact: true }).click()
+    await expect(page.locator('.map-marker')).toBeVisible()
+    expect(tileRequests).toBe(1)
+    await page.getByRole('button', { name: copy.en.mapOn }).click()
+    await expect(page.getByRole('button', { name: copy.en.mapOff })).toBeVisible()
+    await page.getByRole('button', { name: copy.en.zoomIn }).click()
+    await page.getByRole('button', { name: copy.en.mapOff }).click()
+    expect(routeRequests).toBe(0)
+    await page.getByRole('button', { name: copy.en.route }).click()
+    await expect.poll(() => routeRequests).toBe(1)
+    await expect(page.getByRole('button', { name: copy.en.route })).toBeEnabled()
+    await page.getByRole('button', { name: copy.en.route }).click()
+    await expect(page.getByRole('alert')).toHaveText(copy.en.routeFail)
+    await page.getByRole('button', { name: copy.en.cookies }).click()
+    await page.getByRole('button', { name: copy.en.reject }).click()
+    await expect(page.locator('.gl-map')).toHaveCount(0)
+  } finally {
+    await pool.query('update studio.settings set data=$1', [settings])
+    await pool.end()
+  }
+})
+
+test('approval mode, retry safety and unconfigured notification channels', async ({ request }) => {
+  const pool: Pool = testPool()
+  const headers = { origin: host }
+  try {
+    await clean(pool)
+    await seed(pool)
+    await pool.query("update studio.settings set data=data||$1::jsonb", [{
+      approval: true, notify_email: true, notify_sms: true, notify_owner: true, reminders: true,
+    }])
+    const day = (await pool.query("select ((now() at time zone 'Europe/Belgrade')::date+3)::text as day")).rows[0].day
+    const times = await request.get('/api/slots?' + new URLSearchParams({ service: ids.service, staff: ids.staff, day }))
+    const start = (await times.json())[0]
+    const input = { requestKey: randomUUID(), service: ids.service, staff: ids.staff, starts: start, name: 'Fixture Guest', phone: '+381600000002', email: 'qa@example.test', lang: 'sr', consent: true }
+    const [a,b] = await Promise.all([request.post('/api/book',{headers,data:input}),request.post('/api/book',{headers,data:input})])
+    expect(a.status()).toBe(201)
+    expect(b.status()).toBe(201)
+    const receipt = await a.json()
+    expect((await b.json()).id).toBe(receipt.id)
+    expect(receipt.status).toBe('pending')
+    expect(receipt).not.toHaveProperty('phone')
+    const unauth = await request.get('/api/cron')
+    expect(unauth.status()).toBe(401)
+    const login = await request.post('/api/admin/login', { headers, data: { email:'owner@example.test', password:'local-test-pass' }})
+    expect(login.ok()).toBeTruthy()
+    const confirmed = await request.post('/api/admin/change', { headers, data: { id:receipt.id, action:'confirmed' }})
+    expect((await confirmed.json()).status).toBe('confirmed')
+    const worker = await request.get('/api/cron', { headers: { authorization:'Bearer ' + process.env.CRON_SECRET }})
+    expect(worker.ok()).toBeTruthy()
+    const notices = (await pool.query('select event,state from studio.notices where appointment_id=$1',[receipt.id])).rows
+    expect(notices.filter(n=>n.event==='confirmed').every(n=>n.state==='unconfigured')).toBe(true)
+    expect(notices.some(n=>n.event==='reminder'&&n.state==='queued')).toBe(true)
+    expect(notices.some(n=>n.state==='accepted')).toBe(false)
+  } finally {
+    await clean(pool)
+    await pool.end()
+  }
+})
