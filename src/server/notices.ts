@@ -135,6 +135,7 @@ export async function processNotices() {
       )
         result = { state: 'superseded', ref: null }
       else if (
+        (msg.event === 'reminder' && !s.reminders) ||
         (msg.channel === 'sms' && !s.notify_sms) ||
         (msg.channel === 'email' && !s.notify_email) ||
         (msg.channel === 'owner' && !s.notify_owner)

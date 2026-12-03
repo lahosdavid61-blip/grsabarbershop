@@ -12,3 +12,12 @@ for (const width of [384, 768, 1120]) {
     image.clone().webp({ quality: 77 }).toFile(output + '/shears-' + width + '.webp'),
   ])
 }
+
+// Match the landscape mobile frame before transfer. The full object study stays available on desktop.
+for (const width of [360, 540, 720]) {
+  const crop = sharp(source).resize(width, Math.round(width / 1.5), { fit: 'cover', position: 'centre' })
+  await Promise.all([
+    crop.clone().avif({ quality: 43 }).toFile(output + '/mobile-' + width + '.avif'),
+    crop.clone().webp({ quality: 75 }).toFile(output + '/mobile-' + width + '.webp'),
+  ])
+}

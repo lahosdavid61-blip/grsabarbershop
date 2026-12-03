@@ -246,6 +246,11 @@ test('approval mode, retry safety and unconfigured notification channels', async
     expect(notices.filter(n=>n.event==='confirmed').every(n=>n.state==='unconfigured')).toBe(true)
     expect(notices.some(n=>n.event==='reminder'&&n.state==='queued')).toBe(true)
     expect(notices.some(n=>n.state==='accepted')).toBe(false)
+    await pool.query("update studio.settings set data=data||'{\"reminders\":false}'::jsonb")
+    await pool.query("update studio.notices set deliver_at=now() where appointment_id=$1 and event='reminder'", [receipt.id])
+    await request.get('/api/cron', { headers: { authorization:'Bearer ' + process.env.CRON_SECRET } })
+    const disabled = await pool.query("select state from studio.notices where appointment_id=$1 and event='reminder'", [receipt.id])
+    expect(disabled.rows.every(n => n.state === 'disabled')).toBe(true)
   } finally {
     await clean(pool)
     await pool.end()

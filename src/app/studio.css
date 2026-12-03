@@ -1072,7 +1072,7 @@ dialog::backdrop {
   inset: 0 0 50%;
   background: var(--paper);
   border-bottom: 1px solid var(--accent);
-  animation: cut-top 0.8s both;
+  animation: cut-top 0.61s both;
 }
 .intro-cut > div:nth-child(2) {
   inset: 50% 0 0;
@@ -1084,7 +1084,7 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   gap: 2rem;
-  animation: cut-brand 0.8s both;
+  animation: cut-brand 0.61s both;
 }
 .intro-cut .blade,
 .success-cut .blade {
@@ -1094,6 +1094,11 @@ dialog::backdrop {
 .intro-cut .second,
 .success-cut .second {
   animation-name: snip-other;
+}
+.intro-cut[data-phase='waiting'] > div,
+.intro-cut[data-phase='waiting'] > span,
+.intro-cut[data-phase='waiting'] .blade {
+  animation-play-state: paused;
 }
 @keyframes cut-top {
   0%,
@@ -1641,4 +1646,9 @@ dialog::backdrop {
   .calendar-grid button {
     font-size: 0.8rem;
   }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .plate-image { animation: none; }
+  .plate-image .corner { animation: line-in .45s ease-out both; }
 }

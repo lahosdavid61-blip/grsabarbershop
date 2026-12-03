@@ -4,7 +4,7 @@ Checked 2 December 2026.
 
 | Asset | Origin and use | Permission and processing |
 | --- | --- | --- |
-| public/images/details/tool-study.jpg | An original generated editorial still life of scissors and a comb, commissioned for this implementation. It depicts generic tools. | Used as a labeled tool study. Local JPEG master, three responsive AVIF and WebP widths produced before dev/build, with a JPEG fallback. Never listed among the studio's portfolio images. |
+| public/images/details/tool-study.jpg | An original generated editorial still life of scissors and a comb, commissioned for this implementation. It depicts generic tools. | Used as a labeled tool study. Local JPEG master, three desktop widths and three landscape mobile crops in AVIF and WebP produced before dev/build, with a JPEG fallback. Never listed among the studio's portfolio images. |
 | Brand name | Public business name in the [company listing](https://www.companywall.rs/firma/sinisa-grsic-pr-hair-studio-grsa/MMxIlCggY). | Set as live text pending the original graphic. No alternate brand mark was generated. |
 | Official logo, staff, haircut and venue photography | [Requester-supplied Instagram](https://www.instagram.com/hair_studio_grsa/) and the [supplied Google listing](https://www.google.com/search?kgmid=%2Fg%2F11zd89k_nv). | No reusable original or rightsholder permission was obtained. Link to the profile. Owner uploads record source, permission and three-language descriptions. Light and dark logos have independent upload slots. |
 | Scissors, clipper, comb, strand, interface icons and map marker | Original geometric paths in Art.tsx and public/animations/map-shears.svg. | Created for this project. The illustrations carry no claim about the business's equipment. |

@@ -27,8 +27,16 @@ function Brand({ studio, dark }: { studio: Studio; dark: boolean }) {
     </span>
   )
 }
+const heroSizes = '(max-width: 700px) 90vw, (min-width: 1600px) 720px, 46vw'
+function toolSources(format: string, mobile: boolean) {
+  const prefix = '/images/details/optimized/' + (mobile ? 'mobile-' : 'shears-')
+  return (mobile ? [360, 540, 720] : [384, 768, 1120])
+    .map(width => prefix + width + '.' + format + ' ' + width + 'w')
+    .join(', ')
+}
+
 function Intro({ studio, dark }: { studio: Studio; dark: boolean }) {
-  const [show, set] = useState(false)
+  const [phase, setPhase] = useState<'hidden' | 'waiting' | 'opening'>('hidden')
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     try {
@@ -37,27 +45,29 @@ function Intro({ studio, dark }: { studio: Studio; dark: boolean }) {
     } catch {
       return
     }
-    let active = true,
-      off: ReturnType<typeof setTimeout>
-    const img = document.querySelector<HTMLImageElement>('.hero-plate img')
-    const ready = Promise.allSettled([document.fonts.ready, img?.decode() ?? Promise.resolve()])
+    const image = document.querySelector<HTMLImageElement>('.hero-plate img')
+    if (!image || (image.complete && document.fonts.status === 'loaded')) return
+    let active = true
+    let finish: ReturnType<typeof setTimeout>
+    setPhase('waiting')
     const hardStop = setTimeout(() => {
       active = false
-      set(false)
-    }, 1450)
-    ready.then(() => {
-      if (!active || document.hidden) return
-      set(true)
-      off = setTimeout(() => set(false), 810)
-    })
+      setPhase('hidden')
+    }, 1250)
+    Promise.all([document.fonts.ready, image.decode()]).then(() => {
+      if (!active) return
+      if (document.hidden) { setPhase('hidden'); return }
+      setPhase('opening')
+      finish = setTimeout(() => setPhase('hidden'), 620)
+    }).catch(() => { if (active) setPhase('hidden') })
     return () => {
       active = false
       clearTimeout(hardStop)
-      clearTimeout(off)
+      clearTimeout(finish)
     }
   }, [])
-  return show ? (
-    <div className="intro-cut" aria-hidden="true">
+  return phase !== 'hidden' ? (
+    <div className="intro-cut" data-phase={phase} aria-hidden="true">
       <div />
       <div />
       <span>
@@ -321,6 +331,11 @@ export function StudioSite({
   )
   return (
     <>
+      {home && !heroAsset && [true, false].map(mobile => (
+        <link key={String(mobile)} rel="preload" as="image" type="image/avif" fetchPriority="high"
+          media={mobile ? '(max-width: 700px)' : '(min-width: 701px)'}
+          imageSrcSet={toolSources('avif', mobile)} imageSizes={heroSizes} />
+      ))}
       <a className="skip" href="#main">
         {t.skip}
       </a>
@@ -418,9 +433,11 @@ export function StudioSite({
                   ) : (
                     <picture>
                       {(['avif', 'webp'] as const).map(format => (
-                        <source key={format} type={'image/' + format} sizes="(max-width: 700px) 90vw, (min-width: 1600px) 720px, 46vw"
-                          srcSet={[384, 768, 1120].map(width => '/images/details/optimized/shears-' + width + '.' + format + ' ' + width + 'w').join(', ')}
-                        />
+                        <source key={'mobile-' + format} type={'image/' + format} media="(max-width: 700px)"
+                          sizes={heroSizes} srcSet={toolSources(format, true)} />
+                      ))}
+                      {(['avif', 'webp'] as const).map(format => (
+                        <source key={format} type={'image/' + format} sizes={heroSizes} srcSet={toolSources(format, false)} />
                       ))}
                       <img src="/images/details/tool-study.jpg" alt={t.toolAlt} loading="eager" fetchPriority="high" width={1122} height={1402} />
                     </picture>
