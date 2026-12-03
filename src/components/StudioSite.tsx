@@ -18,9 +18,7 @@ function Brand({ studio, dark }: { studio: Studio; dark: boolean }) {
     <img className="brand-image" src={'/media/' + asset.id} alt="Hair Studio Grša" />
   ) : (
     <span className="brand-type">
-      <b>
-        Grša<span>.</span>
-      </b>
+      <b>Grša</b>
       <small>
         Hair
         <br />
@@ -177,7 +175,16 @@ export function StudioSite({
       '; Path=/; SameSite=Lax; Max-Age=31536000' +
       (location.protocol === 'https:' ? '; Secure' : '')
     history.replaceState(history.state, '', url(l, page) + location.search + location.hash)
-    document.title = (home ? words(l).city : words(l)[page]) + ' | Hair Studio Grša'
+    const text = words(l)
+    document.title = (home ? text.city : text[page]) + ' | Hair Studio Grša'
+    document.querySelector('meta[name="description"]')?.setAttribute('content', text.meta)
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', text.meta)
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', { sr: 'sr_RS', hu: 'hu_HU', en: 'en_GB' }[l])
+    const alternate = document.querySelector<HTMLLinkElement>(
+      'link[rel="alternate"][hreflang="' + (l === 'sr' ? 'sr-Latn' : l) + '"]',
+    )
+    if (alternate) document.querySelector('link[rel="canonical"]')?.setAttribute('href', alternate.href)
   }
   function theme() {
     const value = !dark
@@ -314,7 +321,7 @@ export function StudioSite({
         {t.skip}
       </a>
       <header className="mast">
-        <a className="brand" href={url(lang)} aria-label={'Hair Studio Grša · ' + t.home}>
+        <a className="brand" href={url(lang)} aria-label={(studio.assets.some(a => a.kind === 'logo') ? 'Hair Studio Grša' : 'Grša Hair Studio') + ' · ' + t.home}>
           <Brand studio={studio} dark={dark} />
         </a>
         <nav aria-label={t.menu} className="desktop-nav">
@@ -406,8 +413,9 @@ export function StudioSite({
                     src={heroAsset ? '/media/' + heroAsset.id : '/images/details/tool-study.jpg'}
                     alt={heroAsset ? heroAsset.caption[lang] : t.toolAlt}
                     fill
-                    sizes="(max-width: 700px) 96vw, 52vw"
-                    priority
+                    sizes="(max-width: 700px) 90vw, (min-width: 1600px) 720px, 46vw"
+                    loading="eager"
+                    fetchPriority="high"
                     unoptimized={!!heroAsset}
                   />
                   <span className="corner top" />

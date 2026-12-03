@@ -172,9 +172,6 @@ body:has(dialog[open]) {
   line-height: 0.86;
   letter-spacing: -0.045em;
 }
-.brand-type b span {
-  color: var(--accent);
-}
 .brand-type small {
   font: 600 0.66rem/1.06 var(--body);
   letter-spacing: 0.02em;

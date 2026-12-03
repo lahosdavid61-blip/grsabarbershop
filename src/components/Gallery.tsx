@@ -34,6 +34,8 @@ export function Gallery({
               (a.kind === 'after' && active.kind === 'before')),
         )
       : null
+  const basePhoto = pair && active?.kind === 'after' ? pair : active
+  const afterPhoto = pair && active?.kind === 'after' ? active : pair
   const length = shown.length
   useEffect(() => {
     if (index === null) return
@@ -91,7 +93,7 @@ export function Gallery({
           </button>
         ))}
       </div>
-      {active && (
+      {active && basePhoto && (
         <Dialog label={t.gallery} close={() => setIndex(null)} className="viewer">
           <div className="viewer-inner">
             <button
@@ -112,14 +114,14 @@ export function Gallery({
             >
               <div className="viewer-img">
                 <img
-                  src={'/media/' + (pair && active.kind === 'after' ? pair.id : active.id)}
-                  alt={active.caption[lang]}
+                  src={'/media/' + basePhoto.id}
+                  alt={basePhoto.caption[lang]}
                 />
-                {pair && (
+                {afterPhoto && (
                   <img
                     className="pair"
-                    src={'/media/' + (active.kind === 'after' ? active.id : pair.id)}
-                    alt={t.after}
+                    src={'/media/' + afterPhoto.id}
+                    alt={t.after + ' · ' + afterPhoto.caption[lang]}
                     style={{ clipPath: 'inset(0 ' + (100 - split) + '% 0 0)' }}
                   />
                 )}

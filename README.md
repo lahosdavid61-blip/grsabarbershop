@@ -25,6 +25,8 @@ npm run typecheck
 
 ## Database and owner sign-in
 
+The [database model](db/README.md) describes the tables, access boundaries, slot calculation and reporting formulas.
+
 1. Use a PostgreSQL connection that can create the private studio schema and btree_gist extension. Set DATABASE_URL to the server-side TLS connection string supplied by the database provider. The server runtime needs owner access to the studio tables. The database password stays on the server. For serverless hosting use the provider's pooled connection. Keep studio outside Supabase's exposed API schemas.
 2. Set STUDIO_SECRET to a persistent random key of at least 32 characters. Generate one with the command below. It signs management links and hashes rate-limit keys. Rotating it invalidates existing management links.
 3. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY. Create the owner's user in Supabase Authentication, disable open sign-ups if this project is dedicated to the studio, and copy the authenticated user's UUID. Insert that UUID once using an administrative SQL session.
