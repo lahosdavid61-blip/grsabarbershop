@@ -168,6 +168,7 @@ export function Booking({
 }) {
   const t = words(lang),
     s = studio.settings
+  const bookable = studio.services.filter((item) => studio.staff.some((person) => person.services.includes(item.id)))
   const [step, setStep] = useState(1),
     [service, setService] = useState(initialService),
     [staff, setStaff] = useState(''),
@@ -187,9 +188,9 @@ export function Booking({
   useEffect(() => {
     if (!service) {
       const id = new URLSearchParams(location.search).get('service')
-      if (id && studio.services.some((s) => s.id === id)) setService(id)
+      if (id && studio.services.some((s) => s.id === id) && studio.staff.some((p) => p.services.includes(id))) setService(id)
     }
-  }, [service, studio.services])
+  }, [service, studio.services, studio.staff])
   const chosen = studio.services.find((v) => v.id === service),
     people = studio.staff.filter((x) => x.services.includes(service)),
     person = people.length === 1 ? people[0] : people.find((x) => x.id === staff)
@@ -240,7 +241,7 @@ export function Booking({
         </a>
       </div>
     )
-  if (s.calendar_mode !== 'internal' || !studio.services.length)
+  if (s.calendar_mode !== 'internal' || !bookable.length)
     return (
       <div className="booking-contact">
         <div>
@@ -288,9 +289,7 @@ export function Booking({
               }}
             >
               <option value="">{t.choose}</option>
-              {studio.services
-                .filter((v) => studio.staff.some((p) => p.services.includes(v.id)))
-                .map((v) => (
+              {bookable.map((v) => (
                   <option key={v.id} value={v.id}>
                     {v.name[lang]} · {v.minutes} {t.minute} · {price(v.price, lang)}
                   </option>

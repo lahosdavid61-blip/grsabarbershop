@@ -154,6 +154,9 @@ test('authenticated administration, guest booking, persistence, policy and overl
       [id],
     )
     expect(notices.rows[0].n).toBe(0)
+    await pool.query('update studio.staff set active=false where id=$1', [ids.staff])
+    await page.goto('/en/book')
+    await expect(page.getByRole('heading', { name: copy.en.phoneBook })).toBeVisible()
   } finally {
     await pool.query('delete from studio.assets where id=any($1::uuid[])', [inserted])
     await clean(pool)

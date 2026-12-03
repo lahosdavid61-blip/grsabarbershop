@@ -33,12 +33,15 @@ function authConfig() {
   return { url, key }
 }
 export function sessionCookie(token: string, age: number) {
+  const origin = process.env.SITE_ORIGIN
+  const loopback = origin && ['localhost', '127.0.0.1', '[::1]'].includes(new URL(origin).hostname)
+  const secure = origin?.startsWith('https:') || (process.env.NODE_ENV === 'production' && !loopback)
   return (
     'grsa_admin=' +
     token +
     '; HttpOnly; Path=/api; SameSite=Strict; Max-Age=' +
     age +
-    (process.env.SITE_ORIGIN?.startsWith('https:') ? '; Secure' : '')
+    (secure ? '; Secure' : '')
   )
 }
 export async function login(input: unknown) {

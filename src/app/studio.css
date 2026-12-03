@@ -374,6 +374,13 @@ body:has(dialog[open]) {
   background: var(--frame);
   isolation: isolate;
 }
+.plate-image picture,
+.plate-image picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 .plate-image img {
   object-fit: cover;
   object-position: 53% 54%;

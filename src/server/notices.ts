@@ -121,7 +121,7 @@ export async function processNotices() {
   for (let i = 0; i < 12; i++) {
     const msg = await transaction(async (client) => {
       const r = await client.query(
-        "with pick as (select id from studio.notices where state='queued' and deliver_at<=now() order by deliver_at for update skip locked limit 1), claim as (update studio.notices n set state='processing',claimed_at=now(),attempts=attempts+1 from pick where n.id=pick.id returning n.*) select c.*,a.starts,a.status,a.lang,a.name,a.barber,a.customer_name,a.email,a.phone,a.updated_at from claim c join studio.appointments a on a.id=c.appointment_id",
+        "with pick as (select id from studio.notices where state='queued' and deliver_at<=now() order by deliver_at for update skip locked limit 1), claim as (update studio.notices n set state='processing',claimed_at=now(),attempts=attempts+1 from pick where n.id=pick.id returning n.*) select c.*,a.starts,a.status,a.lang,a.name,a.barber,a.customer_name,a.email,a.phone,c.version_at=a.updated_at as current_version from claim c join studio.appointments a on a.id=c.appointment_id",
       )
       return r.rows[0]
     })
@@ -129,7 +129,7 @@ export async function processNotices() {
     try {
       let result: { state: string; ref: string | null }
       if (
-        +new Date(msg.version_at) !== +new Date(msg.updated_at) ||
+        !msg.current_version ||
         (msg.event === 'reminder' &&
           (msg.status !== 'confirmed' || +new Date(msg.starts) <= Date.now()))
       )

@@ -7,3 +7,4 @@ playwright-report/
 artifacts/
 *.tsbuildinfo
 .vercel/
+public/images/details/optimized/

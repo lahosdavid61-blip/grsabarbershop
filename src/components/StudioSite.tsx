@@ -272,7 +272,11 @@ export function StudioSite({
               <strong>{price(v.price, lang)}</strong>
               <a
                 aria-label={bookText + ' · ' + v.name[lang]}
-                href={bookHref + '?service=' + v.id}
+                href={
+                  s.calendar_mode === 'internal' && !studio.staff.some(p => p.services.includes(v.id))
+                    ? 'tel:' + s.phone
+                    : bookHref + '?service=' + v.id
+                }
                 className="round"
               >
                 <Icon name="arrow" />
@@ -409,15 +413,18 @@ export function StudioSite({
                 }}
               >
                 <div className="plate-image">
-                  <Image
-                    src={heroAsset ? '/media/' + heroAsset.id : '/images/details/tool-study.jpg'}
-                    alt={heroAsset ? heroAsset.caption[lang] : t.toolAlt}
-                    fill
-                    sizes="(max-width: 700px) 90vw, (min-width: 1600px) 720px, 46vw"
-                    loading="eager"
-                    fetchPriority="high"
-                    unoptimized={!!heroAsset}
-                  />
+                  {heroAsset ? (
+                    <Image src={'/media/' + heroAsset.id} alt={heroAsset.caption[lang]} fill unoptimized fetchPriority="high" loading="eager" />
+                  ) : (
+                    <picture>
+                      {(['avif', 'webp'] as const).map(format => (
+                        <source key={format} type={'image/' + format} sizes="(max-width: 700px) 90vw, (min-width: 1600px) 720px, 46vw"
+                          srcSet={[384, 768, 1120].map(width => '/images/details/optimized/shears-' + width + '.' + format + ' ' + width + 'w').join(', ')}
+                        />
+                      ))}
+                      <img src="/images/details/tool-study.jpg" alt={t.toolAlt} loading="eager" fetchPriority="high" width={1122} height={1402} />
+                    </picture>
+                  )}
                   <span className="corner top" />
                   <span className="corner bottom" />
                 </div>
