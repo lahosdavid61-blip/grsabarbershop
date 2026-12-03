@@ -32,6 +32,7 @@ export async function available(
   ignore: string | null = null,
   manual = false,
 ): Promise<string[]> {
+  if (manual && (await settings(db)).calendar_mode === 'external') return []
   const r = await db.query('select starts from studio.slots($1,$2,$3,$4,$5)', [
     service,
     staff,

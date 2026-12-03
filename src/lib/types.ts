@@ -128,6 +128,12 @@ export function localDay(value: Date | string = new Date()) {
   }).formatToParts(new Date(value))
   return ['year', 'month', 'day'].map((k) => parts.find((p) => p.type === k)?.value).join('-')
 }
+export function calendarDayAfter(days: number, today = localDay()) {
+  const date = new Date(today + 'T12:00:00Z')
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
 export function formatTime(value: string, lang: Lang) {
   return new Intl.DateTimeFormat(locale(lang), {
     timeZone: zone,

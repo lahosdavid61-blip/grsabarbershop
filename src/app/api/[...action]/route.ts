@@ -26,7 +26,7 @@ function errorResponse(e: unknown) {
   if (e instanceof Problem) return json({ error: e.code }, e.status)
   if (e instanceof z.ZodError || e instanceof SyntaxError) return json({ error: 'invalid' }, 400)
   const code = (e as { code?: string })?.code
-  if (code && ['23P01', '23505', '23503', '23514'].includes(code))
+  if (code && ['23P01', '23505', '23503', '23514', '40P01', '40001'].includes(code))
     return json({ error: 'unavailable' }, 409)
   console.error('Studio request failed', code || 'unavailable')
   return json({ error: 'offline' }, 503)

@@ -195,7 +195,7 @@ test('approved map, route consent, provider failure and revocation', async ({ pa
     await expect.poll(() => routeRequests).toBe(1)
     await expect(page.getByRole('button', { name: copy.en.route })).toBeEnabled()
     await page.getByRole('button', { name: copy.en.route }).click()
-    await expect(page.getByRole('alert')).toHaveText(copy.en.routeFail)
+    await expect(page.getByText(copy.en.routeFail, { exact: true })).toHaveAttribute('role', 'alert')
     await page.getByRole('button', { name: copy.en.cookies }).click()
     await page.getByRole('button', { name: copy.en.reject }).click()
     await expect(page.locator('.gl-map')).toHaveCount(0)

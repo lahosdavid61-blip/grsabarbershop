@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { api, download, problem } from '@/lib/client'
 import { words, message } from '@/lib/copy'
 import {
+  calendarDayAfter,
   formatTime,
   localDay,
   locale,
@@ -329,7 +330,7 @@ export function Booking({
                   required
                   type="date"
                   min={localDay()}
-                  max={localDay(new Date(Date.now() + s.horizon_days * 86400000))}
+                  max={calendarDayAfter(s.horizon_days)}
                   value={date}
                   onChange={(e) => {
                     setDate(e.target.value)

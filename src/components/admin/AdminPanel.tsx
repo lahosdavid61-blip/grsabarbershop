@@ -305,9 +305,11 @@ function Schedule({ data }: { data: Data }) {
         <button className="round" aria-label="Sledeći period" onClick={() => navigate(1)}>
           <Icon name="arrow" />
         </button>
-        <button className="button" onClick={() => setForm(null)}>
-          Dodaj termin
-        </button>
+        {data.settings.calendar_mode === 'external' ? (
+          <a className="button" href={data.settings.external_url}>Otvori kalendar studija</a>
+        ) : (
+          <button className="button" onClick={() => setForm(null)}>Dodaj termin</button>
+        )}
         <button className="textlink" onClick={exportCsv} disabled={!result}>
           Izvezi CSV
         </button>

@@ -80,7 +80,13 @@ test('PostgreSQL availability, overrides, concurrent exclusion and privacy', asy
         ),
       )
       assert.equal(both.filter((v) => v.status === 'fulfilled').length, 1)
-      assert.equal(both.find((v) => v.status === 'rejected').reason.code, '23P01')
+      // Concurrent uncoordinated SQL writers can encounter either collision path.
+      const loser = both.find((v) => v.status === 'rejected')
+      assert.ok(['23P01', '40P01'].includes(loser.reason.code))
+      await assert.rejects(
+        pool.query(insert, [randomUUID(), ids.service, ids.staff, new Date(+first + 15 * 60000)]),
+        { code: '23P01' },
+      )
       await client.query("update studio.appointments set status='cancelled' where staff_id=$1", [
         ids.staff,
       ])
